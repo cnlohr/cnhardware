@@ -435,9 +435,13 @@ Codes from JLCPCB:
 1. Storing the processing program or programs and at least the data immediately necessary for the execution of the program.
 2. Being freely programmable in accordance with the requirements of the user.
 3. Performing arithmetical computations specified by the user AND
-4. Executing, without human intervention, a processing program which requires them to modify their exeuction, by logical decision during the processing run.
+4. Executing, without human intervention, a processing program which requires them to modify their execution, by logical decision during the processing run.
 
 Also, another friend mentioned 8537.10.9170 is a common entry for general purpose circuit boards for controlling things. So may want to look into that if appropriate for your uses. Note: This has a 27% Tarriff at least in Oct, 2024
+
+Update, November 2026:
+* HTS 9817.85.01 may be used for samples (Though recommend formal entry)
+* 9817.85.01 - Prototypes to be used exclusively for development, testing, product evaluation, or quality control purposes
 
 ## Kicad parts install for easyeda conversion
 
