@@ -3,7 +3,7 @@
 
 
 #define TIMESLOTS 1024
-#define LEDS 10
+#define LEDS 9
 
 uint8_t cmask[TIMESLOTS];
 uint8_t dmask[TIMESLOTS];
@@ -34,7 +34,7 @@ void UpdateDMAMap()
 		unsigned mask = (i < 8)?(1<<i):(1<<(i-8+2));
 		unsigned maskinv = ~mask;
 
-		// Go backwards so we never accidentally race
+		// Go backwards so we never accidentally race, and reduces chance of on-times collding.
 		for( int t = TIMESLOTS-1; t >= 0; t-- )
 		{
 			if( rv >= TIMESLOTS-1 )
@@ -148,12 +148,12 @@ int main()
 
 	// Timer 1 setup.
 	TIM1->PSC = 0x0000;                      // Prescaler
-	TIM1->ATRLR = 47;                        // Auto Reload - sets period (48MHz / (11+1) = 4MHz)
+	TIM1->ATRLR = 23;                        // Auto Reload - sets period (48MHz/this)
 	TIM1->SWEVGR = TIM1_SWEVGR_UG | TIM1_SWEVGR_TG;          // Reload immediately + Trigger DMA
 	TIM1->CCER = TIM1_CCER_CC1E | TIM1_CCER_CC1P | TIM1_CCER_CC2E | TIM1_CCER_CC2P;        // Enable CH1+2 output, positive pol
 	TIM1->CHCTLR1 = TIM1_CHCTLR1_OC1M_2 | TIM1_CHCTLR1_OC1M_1 | TIM1_CHCTLR1_OC2M_2 | TIM1_CHCTLR1_OC2M_1; // CH1+2 Mode is output, PWM1 (CC1S = 00, OC1M = 110)
 	TIM1->CH1CVR = 1;                        // Set the Capture Compare Register value to 50% initially
-	TIM1->CH2CVR = 25;                        // Set the Capture Compare Register value to 50% initially
+	TIM1->CH2CVR = 13;                        // Set the Capture Compare Register value to 50% initially
 	TIM1->BDTR = TIM1_BDTR_MOE;                    // Enable TIM1 outputs
 	TIM1->CTLR1 = TIM1_CTLR1_CEN;                   // Enable TIM1
 	TIM1->DMAINTENR = TIM1_DMAINTENR_UDE | TIM1_DMAINTENR_CC1DE | TIM1_DMAINTENR_CC2DE;   // Trigger DMA on TC match 1 (DMA Ch2) and TC match 2 (DMA Ch3)
@@ -171,12 +171,13 @@ int main()
 		{
 			phase++;
 
-			int ledOrder[LEDS] = { 5, 7, 8, 9, 6, 4, 3, 2, 1, 0 };
+			int ledOrder[LEDS] = { 5, 7, 8, /*9,*/ 6, 4, 3, 2, 1, 0 };
 
 			for( int led = 0; led < LEDS; led++ )
 			{
-				unsigned rv = (phase * 600)+led*80000;
-				rv = rv % 800000;
+				unsigned led_disp = 80000;
+				unsigned rv = (phase * 300)+led*led_disp;
+				rv = rv % (led_disp*LEDS);
 				int p = GammaRamp( led, rv ); 
 				SetIntensity( ledOrder[LEDS-led-1], p );
 			}
