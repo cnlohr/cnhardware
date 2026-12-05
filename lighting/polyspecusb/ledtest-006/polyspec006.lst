@@ -80,13 +80,12 @@ Disassembly of section .text:
  104:	20002117          	auipc	sp,0x20002
  108:	efc10113          	addi	sp,sp,-260 # 20002000 <_eusrstack>
  10c:	6509                	lui	a0,0x2
- 10e:	88050513          	addi	a0,a0,-1920 # 1880 <ch32fun.c.4f65bdf7+0x8f3>
+ 10e:	88050513          	addi	a0,a0,-1920 # 1880 <ch32fun.c.22b10eb8+0x8f3>
  112:	30051073          	csrw	mstatus,a0
- 116:	468d                	li	a3,3
- 118:	00000517          	auipc	a0,0x0
- 11c:	ee850513          	addi	a0,a0,-280 # 0 <InterruptVector>
- 120:	8d55                	or	a0,a0,a3
- 122:	30551073          	csrw	mtvec,a0
+ 116:	00000697          	auipc	a3,0x0
+ 11a:	eea68693          	addi	a3,a3,-278 # 0 <InterruptVector>
+ 11e:	0036e693          	ori	a3,a3,3
+ 122:	30569073          	csrw	mtvec,a3
  126:	c0418513          	addi	a0,gp,-1020 # 20000000 <_data_vma>
  12a:	c0418593          	addi	a1,gp,-1020 # 20000000 <_data_vma>
  12e:	4601                	li	a2,0
@@ -191,7 +190,7 @@ void NMI_RCC_CSS_IRQHandler( void )
  1ce:	400217b7          	lui	a5,0x40021
  1d2:	01080737          	lui	a4,0x1080
  1d6:	0007a223          	sw	zero,4(a5) # 40021004 <_eusrstack+0x2001f004>
- 1da:	08170713          	addi	a4,a4,129 # 1080081 <polyspec006.c.55debe5c+0x107df41>
+ 1da:	08170713          	addi	a4,a4,129 # 1080081 <polyspec006.c.3e9f8b16+0x107dd11>
  1de:	c398                	sw	a4,0(a5)
  1e0:	009f0737          	lui	a4,0x9f0
  1e4:	c798                	sw	a4,8(a5)
@@ -237,7 +236,7 @@ void DelaySysTick( uint32_t n )
  22e:	e000f7b7          	lui	a5,0xe000f
  232:	4798                	lw	a4,8(a5)
  234:	00a4d7b7          	lui	a5,0xa4d
- 238:	b8078793          	addi	a5,a5,-1152 # a4cb80 <polyspec006.c.55debe5c+0xa4aa40>
+ 238:	b8078793          	addi	a5,a5,-1152 # a4cb80 <polyspec006.c.3e9f8b16+0xa4a810>
  23c:	973e                	add	a4,a4,a5
 	while( ((int32_t)( SysTick->CNT - targend )) < 0 );
  23e:	e000f6b7          	lui	a3,0xe000f
@@ -261,7 +260,7 @@ void DelaySysTick( uint32_t n )
  25a:	cf1c                	sw	a5,24(a4)
 	GPIOC->CFGLR = 0x11111111;
  25c:	111117b7          	lui	a5,0x11111
- 260:	11178793          	addi	a5,a5,273 # 11111111 <polyspec006.c.55debe5c+0x1110efd1>
+ 260:	11178793          	addi	a5,a5,273 # 11111111 <polyspec006.c.3e9f8b16+0x1110eda1>
  264:	40011737          	lui	a4,0x40011
  268:	c31c                	sw	a5,0(a4)
 	GPIOD->CFGLR = 0x44441144; // PD2..3 outputs
