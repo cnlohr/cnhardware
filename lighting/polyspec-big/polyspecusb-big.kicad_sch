@@ -3332,7 +3332,7 @@
 	)
 	(text "Retily Avaialable LEDs:\n* Warm White 3000K\n* Cold White 6500K\n* Cold White 10000K\n* Cold White 20000K\n* Cold White 30000K\n* Full Spectrum Pink\n\n* UV 365-370nm\n* UV 380-385nm\n* UV 395-400nm\n* UV 410-420nm\n* UV 420-430nm\n* Royal Blue 440nm\n* Royal Blue 450nm\n* Blue 470nm\n* Cyan 495nm\n* KvvKvv 495-510\n* Green 520nm\n* KvvKvv 520-525\n* KvvKvv 525-535\n* KvvKvv 540-550\n* KvvKvv 550-560\n* KvvKvv 560-570\n* KvvKvv 570-580\n* Cyan yellow 575nm  (Maybe phosphor)\n* ZQQMU 580-585\n* ZQQMU 585-590\n* \"Yellow\" 590-595nm\n* Orange 595nm\n* ZQQMU 595-600\n* ZQQMU 600-605\n* ZQQMU 605-610\n* ZQQMU 610-615\n* ZQQMU 615-620\n* Red 620nm\n* Deep Red 660nm\n* IR 730nm\n* IR 850nm\n* IR 940nm\n"
 		(exclude_from_sim no)
-		(at 99.822 111.506 0)
+		(at 257.302 17.78 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3341,9 +3341,9 @@
 		)
 		(uuid "0a0d2040-0118-49d3-8618-a73267d78995")
 	)
-	(text "Recommended roll:\n\n* Royal Blue 440nm + 30\n* Blue 470nm + 25\n* Cyan 495nm + 25\n* Green 520nm + 40\n* Green 560\n//* Cyan yellow 575nm  (Looks phosphor) +<<>>\n* Yellow 590nm (May be orange)? + ??\n* Red 620nm +30\n* Deep Red 660nm +60\n* IR 730nm"
+	(text "Early Roll:\n\n* Royal Blue 440nm + 30\n* Blue 470nm + 25\n* Cyan 495nm + 25\n* Green 520nm + 40\n* Green 560\n//* Cyan yellow 575nm  (Looks phosphor) +<<>>\n* Yellow 590nm (May be orange)? + ??\n* Red 620nm +30\n* Deep Red 660nm +60\n* IR 730nm"
 		(exclude_from_sim no)
-		(at 147.066 147.066 0)
+		(at 106.426 137.922 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3351,6 +3351,17 @@
 			(justify left top)
 		)
 		(uuid "8e2242b9-7cd0-4eb4-8fa1-7e2e7eec8da6")
+	)
+	(text "New Roll:\n * 660 Red\n * 625 Red\n * 595 Yellow\n * 550-560 GRN\n * 570-580 GRN\n * 520 GRN\n * ICEBLUE 495\n * 465 BLU\n * 435 Blue\n * 395\n\nAdd 730? Add 440?"
+		(exclude_from_sim no)
+		(at 168.656 141.732 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "d63b42d5-6a01-48e5-8ff0-9f45b2f88a63")
 	)
 	(text "TODO: Add USB/PD protection\nTODO: Make sure we don't NEED a PI on the antenna."
 		(exclude_from_sim no)
@@ -3373,6 +3384,12 @@
 			)
 		)
 		(uuid "fe2cac20-5266-46de-957e-dd65862abd00")
+	)
+	(junction
+		(at 111.76 176.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "04ac568b-3493-4ab2-8ff2-2ca426bcc152")
 	)
 	(junction
 		(at 33.02 102.87)
@@ -3447,6 +3464,12 @@
 		(uuid "d55f9469-7b35-43cf-a8dd-26553aed7643")
 	)
 	(junction
+		(at 147.32 176.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d99f6815-faad-4d40-8bf9-4747a86c29ff")
+	)
+	(junction
 		(at 148.59 111.76)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3503,6 +3526,16 @@
 			(type default)
 		)
 		(uuid "28deb632-d412-41d6-b8f9-c74b7e34bc7c")
+	)
+	(wire
+		(pts
+			(xy 148.59 101.6) (xy 148.59 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "38c9bc31-e3c2-4fe2-9254-a83995276ae5")
 	)
 	(wire
 		(pts
@@ -3596,6 +3629,16 @@
 	)
 	(wire
 		(pts
+			(xy 33.02 40.64) (xy 36.83 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74a971ea-22fc-4a7c-994f-b64f3fcc3f80")
+	)
+	(wire
+		(pts
 			(xy 229.87 107.95) (xy 234.95 107.95)
 		)
 		(stroke
@@ -3633,6 +3676,16 @@
 			(type default)
 		)
 		(uuid "83d418cc-7182-474e-b00e-4a7d76520e16")
+	)
+	(wire
+		(pts
+			(xy 33.02 30.48) (xy 36.83 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "873a87ea-8dd6-4743-9653-67e60360864b")
 	)
 	(wire
 		(pts
@@ -3703,16 +3756,6 @@
 			(type default)
 		)
 		(uuid "e7ecf574-d2b4-441a-a3a9-d3169c10a5aa")
-	)
-	(wire
-		(pts
-			(xy 148.59 109.22) (xy 148.59 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ecdb1e1d-a905-468c-b4cf-cda8613691ef")
 	)
 	(wire
 		(pts
@@ -3998,6 +4041,30 @@
 			)
 		)
 	)
+	(global_label "LED11"
+		(shape input)
+		(at 25.4 30.48 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3209e2f1-71d7-4625-928a-ff8c05908282")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 16.5487 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "BST3"
 		(shape input)
 		(at 33.02 151.13 90)
@@ -4011,6 +4078,30 @@
 		(uuid "352bfd85-51f0-4511-abea-73830c5cd058")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 33.02 143.4882 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "BST11"
+		(shape input)
+		(at 111.76 176.53 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3befeb44-134c-43eb-a3b5-77956f8a54e0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 111.76 167.6787 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4310,6 +4401,30 @@
 			)
 		)
 	)
+	(global_label "LED11"
+		(shape input)
+		(at 119.38 181.61 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "763ee758-b3ec-442f-ad7b-29681e4172dd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 128.2313 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "CC1"
 		(shape input)
 		(at 193.04 27.94 90)
@@ -4430,6 +4545,30 @@
 			)
 		)
 	)
+	(global_label "BST10"
+		(shape input)
+		(at 147.32 176.53 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7de0a0ed-5d3a-494b-bffc-8646ea9d8266")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 147.32 167.6787 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "D-"
 		(shape input)
 		(at 226.06 44.45 180)
@@ -4443,6 +4582,30 @@
 		(uuid "891c7b19-4914-4c52-b12d-b8ca8d3655df")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 220.2324 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "LED10"
+		(shape input)
+		(at 25.4 40.64 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8a910b25-7a5a-4f64-ba09-efd1decca700")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 16.5487 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4886,6 +5049,30 @@
 			)
 		)
 	)
+	(global_label "LED10"
+		(shape input)
+		(at 154.94 181.61 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f9957a32-caf6-4ee8-9c1a-7ebe24f7b396")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 163.7913 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "LED2"
 		(shape input)
 		(at 83.82 83.82 0)
@@ -5246,6 +5433,97 @@
 			(project "polyspecusb-big"
 				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
 					(reference "#PWR035")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 29.21 30.48 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "02381cbf-3adf-4866-8b6c-cfb79bf5d2fc")
+		(property "Reference" "R11"
+			(at 29.21 24.13 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0"
+			(at 29.21 26.67 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "swadgeparts:R_0805_2012Metric"
+			(at 29.21 28.702 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 29.21 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 29.21 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17477"
+			(at 29.21 30.48 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "6fd7a008-9462-4c3e-b06d-1219a41f6f6a")
+		)
+		(pin "1"
+			(uuid "660c6293-31e6-471f-874c-e71778c02027")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "R11")
 					(unit 1)
 				)
 			)
@@ -6912,6 +7190,89 @@
 		)
 	)
 	(symbol
+		(lib_id "cnhardware:LED_3535_3W_W_TP")
+		(at 143.51 176.53 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1f6a12b3-a4a6-41b6-a2cf-aa007269a869")
+		(property "Reference" "D11"
+			(at 143.51 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 143.51 172.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "cnhardware:LED_3535_3W_W_PAD"
+			(at 143.51 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 143.51 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 143.51 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c05bd38e-ec7e-42a3-918e-3a69f3711fb1")
+		)
+		(pin "2"
+			(uuid "1bb202d6-9914-4835-a090-42ff0478a053")
+		)
+		(pin "3"
+			(uuid "84b372aa-0b8c-4a23-bc75-e3a238e158ce")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "D11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 40.64 115.57 0)
 		(unit 1)
@@ -6984,6 +7345,84 @@
 			(project "polyspecusb-big"
 				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
 					(reference "#PWR079")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 147.32 186.69 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2089725d-5bf2-481a-93d8-368a2892303f")
+		(property "Reference" "#PWR091"
+			(at 147.32 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 147.32 191.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 147.32 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 147.32 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b49fe2e3-7031-4250-91b4-cb22bbc0061a")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "#PWR091")
 					(unit 1)
 				)
 			)
@@ -7553,6 +7992,97 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:L")
+		(at 151.13 176.53 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "30f8f21e-f20c-47b7-abc1-37dbb9190d0b")
+		(property "Reference" "L13"
+			(at 151.13 171.45 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7u"
+			(at 151.13 173.99 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Inductor_SMD:L_1008_2520Metric"
+			(at 151.13 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 151.13 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Inductor"
+			(at 151.13 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" " C88528"
+			(at 151.13 176.53 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "abed4a2d-53ab-4278-a0ef-5021d36007df")
+		)
+		(pin "1"
+			(uuid "20714aed-338f-4f12-a7eb-2e7635939490")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "L13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 194.31 67.31 270)
 		(unit 1)
@@ -7828,99 +8358,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 148.59 105.41 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "36ca0bda-ffa5-4576-9c2f-4e4a06bd63cb")
-		(property "Reference" "R11"
-			(at 151.13 104.1399 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "0"
-			(at 151.13 106.6799 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "swadgeparts:R_0805_2012Metric"
-			(at 150.368 105.41 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 148.59 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 148.59 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C17477"
-			(at 148.59 105.41 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "25a14c79-3fbc-4915-8006-73308caa54fe")
-		)
-		(pin "1"
-			(uuid "87be7e5f-3f01-4348-bd9f-da756c7cc381")
-		)
-		(instances
-			(project "polyspecusb-big"
-				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
-					(reference "R11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "cnhardware:LED_3535_3W_W_TP")
 		(at 72.39 176.53 0)
 		(unit 1)
@@ -8005,7 +8442,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole_Pad")
-		(at 260.35 81.28 0)
+		(at 213.36 153.67 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8016,7 +8453,7 @@
 		(fields_autoplaced yes)
 		(uuid "38b39cac-2368-40d1-ad71-d78b2a02cabf")
 		(property "Reference" "H1"
-			(at 262.89 78.7399 0)
+			(at 215.9 151.1299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8027,7 +8464,7 @@
 			)
 		)
 		(property "Value" "MH"
-			(at 262.89 81.2799 0)
+			(at 215.9 153.6699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8038,7 +8475,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO7380_Pad"
-			(at 260.35 81.28 0)
+			(at 213.36 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8049,7 +8486,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 260.35 81.28 0)
+			(at 213.36 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8060,7 +8497,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole with connection"
-			(at 260.35 81.28 0)
+			(at 213.36 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8665,6 +9102,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 154.94 189.23 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4069aadd-8d58-43fc-9638-8a8fdc92c8d8")
+		(property "Reference" "#PWR093"
+			(at 154.94 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 154.94 194.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 154.94 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 154.94 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "637b716b-8107-4cf4-b5c5-f800bd2c6954")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "#PWR093")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "cnhardware:LED_3535_3W_W_TP")
 		(at 29.21 127 0)
 		(unit 1)
@@ -9005,6 +9520,84 @@
 			(project "polyspecusb-big"
 				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
 					(reference "#PWR015")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 119.38 189.23 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "435fb7ee-536b-4de1-8c92-edbf59b7b76a")
+		(property "Reference" "#PWR089"
+			(at 119.38 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 119.38 194.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 119.38 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 119.38 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fb63a409-43b6-46b6-8d83-9a63c03ae75c")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "#PWR089")
 					(unit 1)
 				)
 			)
@@ -9929,7 +10522,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 267.97 83.82 0)
+		(at 220.98 156.21 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9940,7 +10533,7 @@
 		(fields_autoplaced yes)
 		(uuid "5476f8dd-7505-40a3-8abc-87a989ec0d72")
 		(property "Reference" "#PWR071"
-			(at 267.97 90.17 0)
+			(at 220.98 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9951,7 +10544,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 267.97 88.9 0)
+			(at 220.98 161.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9961,7 +10554,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 267.97 83.82 0)
+			(at 220.98 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9972,7 +10565,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 267.97 83.82 0)
+			(at 220.98 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9983,7 +10576,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 267.97 83.82 0)
+			(at 220.98 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11026,6 +11619,89 @@
 		)
 	)
 	(symbol
+		(lib_id "cnhardware:LED_3535_3W_W_TP")
+		(at 107.95 176.53 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5ebfd769-ad8f-491a-825f-7b279e2899d2")
+		(property "Reference" "D10"
+			(at 107.95 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 107.95 172.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "cnhardware:LED_3535_3W_W_PAD"
+			(at 107.95 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 107.95 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 107.95 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "33416b9f-5598-4d79-9871-e5190a5c3293")
+		)
+		(pin "2"
+			(uuid "fec68346-4b32-464c-b9bb-30d387ad14e0")
+		)
+		(pin "3"
+			(uuid "7812f889-651d-4f5a-93e5-ea7d6c12dbf7")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "D10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Transistor_FET:Q_NMOS_GSD")
 		(at 78.74 83.82 0)
 		(mirror y)
@@ -11664,6 +12340,99 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 154.94 185.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6a02dcee-fcc3-4306-a50b-fbe9bd623178")
+		(property "Reference" "R26"
+			(at 157.48 184.1499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "5.1k"
+			(at 157.48 186.6899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 153.162 185.42 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 154.94 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25905"
+			(at 154.94 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "608ad2bc-2434-45aa-9264-ceeb5d3ddcc4")
+		)
+		(pin "2"
+			(uuid "673f3001-df75-41fb-85c3-a06098b9fac0")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "R26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 33.02 137.16 0)
 		(unit 1)
@@ -11736,6 +12505,84 @@
 			(project "polyspecusb-big"
 				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
 					(reference "#PWR037")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 111.76 186.69 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6b1ecc11-62a5-4504-aab9-498534fa58d3")
+		(property "Reference" "#PWR087"
+			(at 111.76 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 111.76 191.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 111.76 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 111.76 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "86a00a77-6dd9-46be-883f-47d7e84e81c9")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "#PWR087")
 					(unit 1)
 				)
 			)
@@ -11983,6 +12830,85 @@
 			(project "polyspecusb-big"
 				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
 					(reference "#PWR074")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 104.14 176.53 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6e4d0be1-fdac-46d1-b32a-b679b2ef4874")
+		(property "Reference" "#PWR070"
+			(at 107.95 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 100.33 176.5299 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 104.14 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 104.14 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 104.14 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "727df454-ab98-43fa-a58d-d17077c8d9d7")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "#PWR070")
 					(unit 1)
 				)
 			)
@@ -12844,6 +13770,259 @@
 			(project "polyspecusb-big"
 				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
 					(reference "#PWR027")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 139.7 176.53 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "84af7e41-4fc3-42c7-b349-c4c54efcdc4c")
+		(property "Reference" "#PWR090"
+			(at 143.51 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 135.89 176.5299 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 139.7 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 139.7 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "84074d12-0157-4c9d-bd24-51ce24d39859")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "#PWR090")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 270.51 148.59 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8691bc0d-4a31-44a4-96ac-b327d8b20149")
+		(property "Reference" "#PWR095"
+			(at 270.51 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 270.51 153.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 270.51 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 270.51 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 270.51 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f80d2114-96cc-4229-8925-f92f77e1c3f7")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "#PWR095")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_FET:Q_NMOS_GSD")
+		(at 149.86 181.61 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "86b3b29c-a959-4b62-838f-dcc71be6a833")
+		(property "Reference" "Q12"
+			(at 143.51 182.8801 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AO3400A"
+			(at 143.51 180.3401 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "cnhardware:SOT-23-EXTRASPACE"
+			(at 144.78 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "N-MOSFET transistor, gate/source/drain"
+			(at 149.86 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20917"
+			(at 149.86 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "10c71ffc-1356-47ac-820a-01672c9be2e5")
+		)
+		(pin "1"
+			(uuid "1f0ce5b1-a625-48ec-9618-5cb0fecc0ddb")
+		)
+		(pin "2"
+			(uuid "6231b849-ddce-4f57-ba49-aa4fed87c676")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "Q12")
 					(unit 1)
 				)
 			)
@@ -13917,7 +15096,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole_Pad")
-		(at 267.97 81.28 0)
+		(at 220.98 153.67 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13928,7 +15107,7 @@
 		(fields_autoplaced yes)
 		(uuid "9cf21eda-2368-45a1-bde2-13895a637845")
 		(property "Reference" "H2"
-			(at 270.51 78.7399 0)
+			(at 223.52 151.1299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13939,7 +15118,7 @@
 			)
 		)
 		(property "Value" "MH"
-			(at 270.51 81.2799 0)
+			(at 223.52 153.6699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13950,7 +15129,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO7380_Pad"
-			(at 267.97 81.28 0)
+			(at 220.98 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13961,7 +15140,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 267.97 81.28 0)
+			(at 220.98 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13972,7 +15151,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole with connection"
-			(at 267.97 81.28 0)
+			(at 220.98 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14173,6 +15352,99 @@
 			(project "polyspecusb-big"
 				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
 					(reference "L7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 148.59 107.95 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a10c395e-086f-4f5d-b57a-636a1a1a8c63")
+		(property "Reference" "R27"
+			(at 151.13 106.6799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0"
+			(at 151.13 109.2199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "swadgeparts:R_0805_2012Metric"
+			(at 146.812 107.95 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 148.59 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 148.59 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17477"
+			(at 148.59 107.95 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "158e29a7-d0af-430d-ab55-d875311df04e")
+		)
+		(pin "1"
+			(uuid "366c3184-2638-4a26-b9a5-45d46ca53a6f")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "R27")
 					(unit 1)
 				)
 			)
@@ -14600,6 +15872,85 @@
 		)
 	)
 	(symbol
+		(lib_id "power:VBUS")
+		(at 154.94 176.53 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ac1ba70f-7ae5-49de-b723-07c4963570c9")
+		(property "Reference" "#PWR092"
+			(at 151.13 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 158.75 176.5299 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 154.94 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 154.94 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ada21cda-be47-4e81-8c6a-f773adaa2d23")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "#PWR092")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 260.35 146.05 180)
 		(unit 1)
@@ -15020,6 +16371,96 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 29.21 40.64 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b702f3ea-5cf5-4bc6-9d37-371210831605")
+		(property "Reference" "R24"
+			(at 24.892 42.926 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0"
+			(at 29.21 40.64 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "swadgeparts:R_0805_2012Metric"
+			(at 29.21 38.862 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 29.21 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 29.21 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17477"
+			(at 29.21 40.64 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "653100da-226d-4e20-9a30-bd2cba7bef18")
+		)
+		(pin "1"
+			(uuid "3d806dab-d890-47f5-9738-d0312c178e65")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "R24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 83.82 91.44 0)
 		(unit 1)
@@ -15191,6 +16632,97 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:L")
+		(at 115.57 176.53 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b9bb340a-d305-4311-b9a8-3467a3bd4cfe")
+		(property "Reference" "L12"
+			(at 115.57 171.45 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7u"
+			(at 115.57 173.99 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Inductor_SMD:L_1008_2520Metric"
+			(at 115.57 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 115.57 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Inductor"
+			(at 115.57 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" " C88528"
+			(at 115.57 176.53 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "6c0c2925-9704-4297-9c84-2a03deeeb06c")
+		)
+		(pin "1"
+			(uuid "4b0d37ec-e1fc-4cb7-bc51-1b27e640f387")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "L12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "cnhardware:LED_3535_3W_W_TP")
 		(at 29.21 78.74 0)
 		(unit 1)
@@ -15268,6 +16800,99 @@
 			(project "polyspecusb-big"
 				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
 					(reference "D5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 270.51 144.78 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "bb84dbb9-504a-4f4a-95b5-547d5f7d35e4")
+		(property "Reference" "C14"
+			(at 274.32 143.5099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "22n"
+			(at 274.32 146.0499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 269.5448 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 270.51 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 270.51 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1532"
+			(at 270.51 144.78 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "00b9a6fb-265e-478b-8c07-05a406546e4e")
+		)
+		(pin "2"
+			(uuid "d2fa5af2-76c7-44a9-81de-f252be56224b")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "C14")
 					(unit 1)
 				)
 			)
@@ -15873,6 +17498,85 @@
 			(project "polyspecusb-big"
 				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
 					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 119.38 176.53 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c5147236-6877-44e1-b990-aa5f8dbd739d")
+		(property "Reference" "#PWR088"
+			(at 115.57 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 123.19 176.5299 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 119.38 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 119.38 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "13a26450-d259-4d84-8e19-81e80135acbc")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "#PWR088")
 					(unit 1)
 				)
 			)
@@ -17197,6 +18901,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:VBUS")
+		(at 270.51 140.97 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "dc11da84-799c-4e28-89ad-adf83418faaa")
+		(property "Reference" "#PWR094"
+			(at 270.51 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 270.51 135.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 270.51 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 270.51 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 270.51 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "601999ad-c884-4c0a-8fac-9b073232fd60")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "#PWR094")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3.3V")
 		(at 220.98 86.36 0)
 		(unit 1)
@@ -17432,6 +19214,102 @@
 		)
 	)
 	(symbol
+		(lib_id "Transistor_FET:Q_NMOS_GSD")
+		(at 114.3 181.61 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e4919bc6-16c2-4216-aecb-1e42c5b3765f")
+		(property "Reference" "Q11"
+			(at 107.95 182.8801 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AO3400A"
+			(at 107.95 180.3401 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "cnhardware:SOT-23-EXTRASPACE"
+			(at 109.22 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "N-MOSFET transistor, gate/source/drain"
+			(at 114.3 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20917"
+			(at 114.3 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "2de79638-8cbd-48bd-bf72-9f19b9831c3b")
+		)
+		(pin "1"
+			(uuid "bfd30448-7abd-45d1-b511-77418d65da97")
+		)
+		(pin "2"
+			(uuid "56bf0417-0cd1-46e8-af2a-917c4a9d0d34")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "Q11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 175.26 73.66 0)
 		(unit 1)
@@ -17537,7 +19415,7 @@
 		(dnp no)
 		(uuid "e758bb29-f106-4721-95e9-cdeaee1463a8")
 		(property "Reference" "J2"
-			(at 252.73 45.7201 0)
+			(at 231.14 65.532 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17548,7 +19426,7 @@
 			)
 		)
 		(property "Value" "USB_C_Receptacle_USB2.0"
-			(at 252.73 43.1801 0)
+			(at 224.536 24.892 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18029,6 +19907,99 @@
 			(project "polyspecusb-big"
 				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
 					(reference "C11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 119.38 185.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f038a590-1e7c-40f4-bfa0-ac54b659f191")
+		(property "Reference" "R25"
+			(at 121.92 184.1499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "5.1k"
+			(at 121.92 186.6899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 117.602 185.42 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 119.38 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25905"
+			(at 119.38 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "30cfafa8-9690-4db1-8ce6-ec48e882f1c8")
+		)
+		(pin "2"
+			(uuid "be742f58-5a73-404c-b357-200e2df742cb")
+		)
+		(instances
+			(project "polyspecusb-big"
+				(path "/7cd715cc-a370-41fa-9dbc-2b192a3d4328"
+					(reference "R25")
 					(unit 1)
 				)
 			)
