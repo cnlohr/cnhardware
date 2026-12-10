@@ -1239,6 +1239,18 @@
 		(uuid "97b965e5-e365-41f4-89a0-db26d43659f9")
 	)
 	(junction
+		(at 123.19 68.58)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "145aecb4-d65f-447c-af83-ca3c898dc575")
+	)
+	(junction
+		(at 153.67 80.01)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "26c8f3fe-6f47-4adb-a59e-36cc2db1c6a8")
+	)
+	(junction
 		(at 138.43 68.58)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1249,12 +1261,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b8af75f6-6d31-4cb8-a088-b8d0a21e4e82")
-	)
-	(junction
-		(at 123.19 68.58)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c2301277-1a49-437b-8071-5e0c0467bcf9")
 	)
 	(wire
 		(pts
@@ -1268,13 +1274,13 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 85.09) (xy 156.21 85.09)
+			(xy 114.3 68.58) (xy 123.19 68.58)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "40fd438e-fe6a-4f18-915b-bdced6d74fc2")
+		(uuid "49806af7-6237-4c29-8f87-38592ccf9f18")
 	)
 	(wire
 		(pts
@@ -1288,43 +1294,23 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 68.58) (xy 123.19 68.58)
+			(xy 152.4 85.09) (xy 156.21 85.09)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "75d94ebb-8792-4479-a476-180939998578")
+		(uuid "6f08225a-1f11-4712-a105-d604c1910423")
 	)
 	(wire
 		(pts
-			(xy 154.94 90.17) (xy 152.4 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "80e2daf5-f971-4ee7-93cb-400bb3ab066f")
-	)
-	(wire
-		(pts
-			(xy 118.11 60.96) (xy 154.94 60.96)
+			(xy 118.11 60.96) (xy 153.67 60.96)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "9939b246-b0f1-40dc-a2fb-836e616a19d4")
-	)
-	(wire
-		(pts
-			(xy 154.94 60.96) (xy 154.94 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9c66ca7f-f634-4c91-b5bc-dff5f7a3af8b")
 	)
 	(wire
 		(pts
@@ -1395,6 +1381,16 @@
 			(type default)
 		)
 		(uuid "d40ea3a0-27a5-4205-b4fe-1df68bf9b0c5")
+	)
+	(wire
+		(pts
+			(xy 153.67 60.96) (xy 153.67 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f071f1cd-1621-446e-8d11-529941e315ea")
 	)
 	(wire
 		(pts
@@ -2423,7 +2419,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 114.3 64.77 270)
+		(at 114.3 64.77 90)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -2434,7 +2430,7 @@
 		(dnp no)
 		(uuid "614ca6dc-74ab-437a-99d7-ddc8836cec15")
 		(property "Reference" "D3"
-			(at 109.474 62.484 90)
+			(at 119.126 67.056 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2445,7 +2441,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 108.966 65.024 90)
+			(at 119.634 64.516 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
