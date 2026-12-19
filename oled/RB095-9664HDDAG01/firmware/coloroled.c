@@ -265,8 +265,8 @@ int main()
 		// 1>>5 = 0.031250 -> 3.1415926*2.0 / 0.031250 = 201.06176
 		// Instead I want to target 6*32 or 96*2 edges... well 95*2. -> (b>>5)+(b>>9)-(b>>13)
 		// What about 10*32?
-		a = a + ((b>>5)+(b>>10));
-		b = b - ((a>>5)+(a>>10));
+		a = a + ((b>>5)+(b>>12));
+		b = b - ((a>>5)+(a>>12));
 
 		aPrime = aPrime + ((bPrime>>8));
 		bPrime = bPrime - ((aPrime>>8));
@@ -280,9 +280,9 @@ int main()
 		int x = 48 + s+sPrime;
 		int y = 32 + c+cPrime;
 
-		PlotAt( x, y, rainbow(frame) );
+		PlotAt( x, y, rainbow((frame*30000)>>16) );
 		frame++;
-		Delay_Us(30);
+		Delay_Us(50);
 	}
 }
 
