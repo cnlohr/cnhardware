@@ -239,6 +239,8 @@ int main()
 
 	int frame = 0;
 
+/* Leave framebuffer mode */
+
 #if 1
 	static uint8_t rcmd_a[] = {
 		0xa8, 1 // MUX ratio = 1
