@@ -13,13 +13,14 @@
 #define SSD1331_CS     PC9
 #define SSD1331_PORT   GPIOA
 
-#define SSDELAY Delay_Us( 1 )
+#define SSDELAY
+	// Delay_Us( 1 )
 const uint8_t ssd1331_init_array[] = {
 	0xae,
 	0xa0, 0x72,
 	0xa1, 0x00,
 	0xa2, 0x00,
-	0xa8, 63,
+	0xa8, 63,    // Normally 63
 	0xad, 0x8e,
 	0xb0, 0x0b,
 	0xb1, 0x31,
@@ -35,10 +36,11 @@ const uint8_t ssd1331_init_array[] = {
 	0x82, 150,
 	0x83, 150,
 	0xa4,
+	0xa0, 0x32,
 	0xaf
 };
 
-uint16_t framebuffer[96*64];
+uint8_t framebuffer[96*64];
 
 int last = 0;
 void handle_debug_input( int numbytes, uint8_t * data )
@@ -46,9 +48,9 @@ void handle_debug_input( int numbytes, uint8_t * data )
 	last = data[0];
 }
 
-void OLEDSend( int dc, const uint8_t * buffer, unsigned blen )
+void OLEDSend( const uint8_t * buffer, unsigned blen )
 {
-	funDigitalWrite( SSD1331_DC, dc ); // 0 Command mode, 1 Data mode (D/C#)
+	funDigitalWrite( SSD1331_DC, 0 ); // 0 Command mode, 1 Data mode (D/C#)
 	SSDELAY;
 	funDigitalWrite( SSD1331_WR, 0 );  // 0 Write, 1 Read
 	SSDELAY;
@@ -72,7 +74,7 @@ void OLEDSend( int dc, const uint8_t * buffer, unsigned blen )
 }
 
 
-void OLEDFramebuffer( const uint16_t * buffer, unsigned blen )
+void OLEDFramebuffer( const uint8_t * buffer, unsigned blen )
 {
 	funDigitalWrite( SSD1331_DC, 1 ); // 0 Command mode, 1 Data mode (D/C#)
 	SSDELAY;
@@ -85,12 +87,14 @@ void OLEDFramebuffer( const uint16_t * buffer, unsigned blen )
 	{
 		uint16_t v =  *(buffer++);
 		SSDELAY;
+/*
 		funDigitalWrite( SSD1331_E, 1 );
 		SSDELAY;
 		SSD1331_PORT->OUTDR = v>>8;
 		SSDELAY;
 		funDigitalWrite( SSD1331_E, 0 );
 		SSDELAY;
+*/
 		funDigitalWrite( SSD1331_E, 1 );
 		SSDELAY;
 		SSD1331_PORT->OUTDR = v & 0xff;
@@ -104,6 +108,93 @@ void OLEDFramebuffer( const uint16_t * buffer, unsigned blen )
 	funDigitalWrite( SSD1331_CS, 1 );
 }
 
+
+void PlotAt( int x, int y, int color )
+{
+	static int lastx, lasty;
+
+	static uint8_t rcmd0[] = { 0x75, 0x00 /*Y Coordinate */, 0x00, 0x15, 0x00 /* X coordinate */, 0x00, };
+	rcmd0[1] = lasty;
+	rcmd0[4] = lastx;
+	OLEDSend( rcmd0, sizeof( rcmd0 ) / sizeof( rcmd0[0] ));
+
+	uint8_t mybuffer[2] = { };
+	mybuffer[0] = 0;
+	mybuffer[1] = 0;
+	OLEDFramebuffer( mybuffer, 2 );
+
+	rcmd0[1] = lasty+1;
+	rcmd0[4] = lastx;
+	OLEDSend( rcmd0, sizeof( rcmd0 ) / sizeof( rcmd0[0] ));
+	OLEDFramebuffer( mybuffer, 2 );
+
+
+	static uint8_t rcmd[] = {
+		0xa1, 0x00 /*1*/,
+		0xa2, 0x10 /*3 (Y)*/,
+		0x75, 0x00 /*5*/, 0x00,
+		0x15, 0x00 /*8*/, 0x00,
+	};
+	rcmd[5] = y;
+	rcmd[8] = x;
+	rcmd[1] = y;//((frame>>8)&0x3f);
+	rcmd[3] = y;//((frame>>8)&0x3f);
+	OLEDSend( rcmd, sizeof( rcmd ) / sizeof( rcmd[0] ));
+
+	mybuffer[0] = color;
+	mybuffer[1] = color;
+	OLEDFramebuffer( mybuffer, 2 );
+
+	rcmd[5] = y+1;
+	OLEDSend( rcmd, sizeof( rcmd ) / sizeof( rcmd[0] ));
+
+	mybuffer[0] = color;
+	mybuffer[1] = color;
+	OLEDFramebuffer( mybuffer, 2 );
+
+	lastx = x;
+	lasty = y;
+}
+
+uint8_t rainbow( unsigned v )
+{
+	unsigned rhue = (v&0xff)*6;
+	int r = 0;
+	int g = 0;
+	int b = 0;
+	if( rhue < 256 )
+	{
+		r = 255;
+		g = 255 - rhue; // Yellow -> Red
+	}
+	else if( rhue < 512 )
+	{
+		r = 255;    // Red -> Purple
+		b = rhue - 256;
+	}
+	else if( rhue < 768 )
+	{
+		b = 255;    // Purple -> Blue
+		r = 255 - (rhue - 512);
+	}
+	else if( rhue < 1024 )
+	{
+		b = 255;    // Blue -> Cyan
+		g = (rhue - 768);
+	}
+	else if( rhue < 1280 )
+	{
+		g = 255;    // Cyan -> Green
+		b = 255 - (rhue - 1024);
+	}
+	else
+	{
+		g = 255;    // Green -> Yellow
+		r = (rhue - 1280);
+	}
+
+	return ((r>>5) << 5) | (g>>5)<<2 | (b>>6);
+}
 
 int main()
 {
@@ -136,45 +227,60 @@ int main()
 	Delay_Ms(10);
 
 	// initialize OLED
-	OLEDSend( 0, ssd1331_init_array, sizeof( ssd1331_init_array ) );
+	OLEDSend( ssd1331_init_array, sizeof( ssd1331_init_array ) );
 
-	for( int i = 0; i < sizeof( framebuffer )/2; i++ )
+	for( int i = 0; i < sizeof( framebuffer ) / sizeof( framebuffer[0] ); i++ )
 	{
 		// brrrrrggg
-		framebuffer[i] = 0x0200;
+		framebuffer[i] =  0;//(i % 97 == 0) ? (1<<(i&0x7)) : 0;
 	}
-	OLEDFramebuffer( framebuffer, sizeof( framebuffer )/2 );
+	OLEDFramebuffer( framebuffer, sizeof( framebuffer ) / sizeof( framebuffer[0] ));
 
-#if 0
-	funDigitalWrite( SSD1331_DC, 0 ); // C/D mode
-	funDigitalWrite( SSD1331_WR, 0 );
-	funDigitalWrite( SSD1331_E, 1 );
-	funDigitalWrite( SSD1331_CS, 0 ); // Start transaction
 
-	SSD1331_PORT->OUTDR = 0x00;
-	SSDELAY;
-	funDigitalWrite( SSD1331_E, 0 );
-	SSDELAY;
+	int frame = 0;
 
-	funDigitalWrite( SSD1331_WR, 1 );
-	SSDELAY;
-	SSD1331_PORT->CFGLR = 0x88888888; // Data bus GPIO_CNF_IN_PUPD = 8
-	SSD1331_PORT->OUTDR = 0xaa;
-	for( int i= 0; i < 10; i++ )
-	{
-		SSDELAY;
-		funDigitalWrite( SSD1331_E, 0 );
-		SSDELAY;
-		printf( "%02x\n", SSD1331_PORT->INDR&0xff );
-		funDigitalWrite( SSD1331_E, 1 );
-	}
-	funDigitalWrite( SSD1331_CS, 1 );
-	funDigitalWrite( SSD1331_E, 1 );
+#if 1
+	static uint8_t rcmd_a[] = {
+		0xa8, 1 // MUX ratio = 1
+	};
+	OLEDSend( rcmd_a, sizeof( rcmd_a ) / sizeof( rcmd_a[0] ));
 #endif
+
+
+
+	int a = 0;
+	int b = 15<<16;
+
+	int aPrime = 0;
+	int bPrime = 15<<16;
 
 	while(1)
 	{
-		
+
+		int lastb = b;
+		int lastbPrime = bPrime;
+
+		// 1>>5 = 0.031250 -> 3.1415926*2.0 / 0.031250 = 201.06176
+		// Instead I want to target 6*32 or 96*2 edges... well 95*2. -> (b>>5)+(b>>9)-(b>>13)
+		// What about 10*32?
+		a = a + ((b>>5)+(b>>10));
+		b = b - ((a>>5)+(a>>10));
+
+		aPrime = aPrime + ((bPrime>>8));
+		bPrime = bPrime - ((aPrime>>8));
+
+		int sPrime = (aPrime)>>16;
+		int cPrime = (bPrime+lastbPrime)>>17;
+
+		int s = (a)>>17;
+		int c = (b+last)>>17;
+
+		int x = 48 + s+sPrime;
+		int y = 32 + c+cPrime;
+
+		PlotAt( x, y, rainbow(frame) );
+		frame++;
+		Delay_Us(30);
 	}
 }
 
