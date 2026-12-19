@@ -14,7 +14,7 @@
 #define SSD1331_PORT   GPIOA
 
 #define SSDELAY
-	// Delay_Us( 1 )
+
 const uint8_t ssd1331_init_array[] = {
 	0xae,
 	0xa0, 0x72,
@@ -118,15 +118,16 @@ void PlotAt( int x, int y, int color )
 	rcmd0[4] = lastx;
 	OLEDSend( rcmd0, sizeof( rcmd0 ) / sizeof( rcmd0[0] ));
 
-	uint8_t mybuffer[2] = { };
+	uint8_t mybuffer[3] = { };
 	mybuffer[0] = 0;
 	mybuffer[1] = 0;
-	OLEDFramebuffer( mybuffer, 2 );
+	mybuffer[1] = 0;
+	OLEDFramebuffer( mybuffer, 3 );
 
 	rcmd0[1] = lasty+1;
 	rcmd0[4] = lastx;
 	OLEDSend( rcmd0, sizeof( rcmd0 ) / sizeof( rcmd0[0] ));
-	OLEDFramebuffer( mybuffer, 2 );
+	OLEDFramebuffer( mybuffer, 3 );
 
 
 	static uint8_t rcmd[] = {
@@ -143,14 +144,13 @@ void PlotAt( int x, int y, int color )
 
 	mybuffer[0] = color;
 	mybuffer[1] = color;
-	OLEDFramebuffer( mybuffer, 2 );
+	mybuffer[2] = color;
+	OLEDFramebuffer( mybuffer, 3 );
 
 	rcmd[5] = y+1;
 	OLEDSend( rcmd, sizeof( rcmd ) / sizeof( rcmd[0] ));
 
-	mybuffer[0] = color;
-	mybuffer[1] = color;
-	OLEDFramebuffer( mybuffer, 2 );
+	OLEDFramebuffer( mybuffer, 3 );
 
 	lastx = x;
 	lasty = y;
@@ -282,7 +282,7 @@ int main()
 
 		PlotAt( x, y, rainbow((frame*30000)>>16) );
 		frame++;
-		Delay_Us(50);
+		Delay_Us(30);
 	}
 }
 
