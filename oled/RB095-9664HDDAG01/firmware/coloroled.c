@@ -23,7 +23,7 @@ const uint8_t ssd1331_init_array[] = {
 	0xa8, 63,    // Normally 63
 	0xad, 0x8e,
 	0xb0, 0x0b,
-	0xb1, 0x11, // Phase 2, Phase 1 period in DCLK. (was 0x31)
+	0xb1, 0x31, // Phase 2, Phase 1 period in DCLK. (was 0x31)
 	0xb3, 0xf0,
 	0x8a, 100,
 	0x8b, 100,
@@ -109,10 +109,10 @@ void OLEDFramebuffer( const uint8_t * buffer, unsigned blen )
 }
 
 
+int lastx, lasty;
+
 void PlotAt( int x, int y, int color )
 {
-	static int lastx, lasty;
-
 	color = ((color&1)?0xe0:0x00) | ((color&2)?0x1c:0) | ((color&4)?0x03:0);
 
 
@@ -169,6 +169,107 @@ void PlotAt( int x, int y, int color )
 	lastx = x;
 	lasty = y;
 }
+
+// X, Y are in 1/256ths of a pixel.
+void PlotAtSubpixel( int xd256, int yd256, int color )
+{
+	static int residualX, residualY;
+
+	residualX += xd256;
+	int x3 = residualX;
+	int x = residualX>>8;
+	residualX -= x<<8;
+
+	residualY += yd256;
+	int y = residualY>>8;
+	residualY -= y<<8;
+
+	// y is now sub-selected.
+	int colorF = 0;
+	int colorS = 0;
+
+	int x3d = x3 & 0xff;
+
+	if( y >= 0 && y < 64 && x >= 0 && x < 91 )
+	{
+		if( x3d < 85 )
+		{
+			// RGB in base cell
+			colorF = color;
+		}
+		else if( x3d < 171 )
+		{
+			// GB in first cell, R in second
+			colorF = color & 6;
+			colorS = color & 1;
+		}
+		else
+		{
+			// B in first cell RG in second.
+			colorF = color & 4;
+			colorS = color & 3;
+		}
+	}
+
+	colorF = ((colorF&1)?0xe0:0x00) | ((colorF&2)?0x1c:0) | ((colorF&4)?0x03:0);
+	colorS = ((colorS&1)?0xe0:0x00) | ((colorS&2)?0x1c:0) | ((colorS&4)?0x03:0);
+
+	#define CLOCKDATA( VAL ) \
+		funDigitalWrite( SSD1331_E, 1 ); \
+		ADD_N_NOPS(0); \
+		SSD1331_PORT->OUTDR = (VAL); \
+		ADD_N_NOPS(0); \
+		funDigitalWrite( SSD1331_E, 0 );
+
+	funDigitalWrite( SSD1331_DC, 0 ); // 0 Command mode, 1 Data mode (D/C#)
+	funDigitalWrite( SSD1331_WR, 0 );  // 0 Write, 1 Read
+	funDigitalWrite( SSD1331_CS, 0 );
+
+	#define VERTDUB 1
+	//#define VERTDUB 1
+
+	for( int offset = 0; offset < VERTDUB; offset++ )
+	{
+		// Zero out both line and bit
+		funDigitalWrite( SSD1331_DC, 0 ); // 0 Command mode, 1 Data mode (D/C#)
+		CLOCKDATA( 0x75 );
+		CLOCKDATA( lasty+offset );
+		CLOCKDATA( 0 );
+		CLOCKDATA( 0x15 );
+		CLOCKDATA( lastx );
+		CLOCKDATA( lastx+1 );
+		funDigitalWrite( SSD1331_DC, 1 ); // 0 Command mode, 1 Data mode (D/C#)
+		CLOCKDATA( 0 );
+		CLOCKDATA( 0 );
+	}
+	funDigitalWrite( SSD1331_CS, 1 );
+
+	// Update the new location and prepare for write.
+	funDigitalWrite( SSD1331_DC, 0 );
+	funDigitalWrite( SSD1331_CS, 0 );
+	CLOCKDATA( 0xa1 );
+	CLOCKDATA( y );
+	CLOCKDATA( 0xa2 );
+	CLOCKDATA( y );
+
+	for( int offset = 0; offset < VERTDUB; offset++ )
+	{
+		funDigitalWrite( SSD1331_DC, 0 );
+		CLOCKDATA( 0x75 );
+		CLOCKDATA( y + offset );
+		CLOCKDATA( 0 );
+		CLOCKDATA( 0x15 );
+		CLOCKDATA( x );
+		CLOCKDATA( x+1 );
+		funDigitalWrite( SSD1331_DC, 1 );
+		CLOCKDATA( colorF );
+		CLOCKDATA( colorS );
+	}
+	funDigitalWrite( SSD1331_CS, 1 );
+	lastx = x;
+	lasty = y;
+}
+
 
 uint8_t rainbow( unsigned v )
 {
@@ -309,17 +410,17 @@ int main()
 			aPrime = aPrime + ((bPrime>>8));
 			bPrime = bPrime - ((aPrime>>8));
 
-			int sPrime = (aPrime)>>16;
-			int cPrime = (bPrime+lastbPrime)>>17;
+			int sPrime = (aPrime)>>8;
+			int cPrime = (bPrime+lastbPrime)>>9;
 
-			int s = (a)>>17;
-			int c = (b)>>17; // Wrong
+			int s = (a)>>9;
+			int c = (b)>>9; // Wrong
 
-			int x = 48 + s+sPrime;
-			int y = 32 + c+cPrime;
+			int x = (48<<8) + s+sPrime;
+			int y = (32<<8) + c+cPrime;
 
 			unsigned rr = frame * 1375521;
-			PlotAt( x, y, rainbow((frame*732)>>8) );
+			PlotAtSubpixel( x, y, rainbow((frame*733)>>8) );
 			frame++;
 
 			clksper = Ticks_from_Us( 18 );
