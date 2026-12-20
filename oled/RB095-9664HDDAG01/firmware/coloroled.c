@@ -396,6 +396,7 @@ int main()
 		// Modes:
 		//  0: flower
 		//  1: scan
+		//  2: line
 		int mode = 0;
 		if( mode == 0 )
 		{
@@ -423,12 +424,12 @@ int main()
 			PlotAtSubpixel( x, y, rainbow((frame*733)>>8) );
 			frame++;
 
-			clksper = Ticks_from_Us( 18 );
+			clksper = Ticks_from_Us( 23 );
 		}
 		else if( mode == 1 )
 		{
 			int x, y;
-			clksper = Ticks_from_Us( 18 );
+			clksper = Ticks_from_Us( 23 );
 			next = SysTick->CNT;
 			for( y = 0; y < 64; y++ )
 			for( x = 0; x < 96; x++ )
@@ -436,6 +437,38 @@ int main()
 				PlotAt( x, y, x );
 				while( TimeElapsed32( SysTick->CNT, next ) < 0 );
 				next += clksper;
+			}
+		}
+		else if( mode == 2 )
+		{
+			int x, y;
+			clksper = Ticks_from_Us( 46 );
+			next = SysTick->CNT;
+
+			int dx = 14;
+			int dy = 43;
+			x = 32*256;
+			y = 2*256;
+			for( int step = 0; step < 280; step++ )
+			{
+				PlotAtSubpixel( x, y, 0xff);//rainbow(step) );
+				while( TimeElapsed32( SysTick->CNT, next ) < 0 );
+				next += clksper;
+				x += dx;
+				y += dy;
+			}
+
+			dx = -47;
+			dy = 33;
+			x = 80*256;
+			y = 10*256;
+			for( int step = 0; step < 280; step++ )
+			{
+				PlotAtSubpixel( x, y, rainbow(step) );
+				while( TimeElapsed32( SysTick->CNT, next ) < 0 );
+				next += clksper;
+				x += dx;
+				y += dy;
 			}
 		}
 
