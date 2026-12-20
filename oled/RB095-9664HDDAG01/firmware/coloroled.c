@@ -23,14 +23,14 @@ const uint8_t ssd1331_init_array[] = {
 	0xa8, 63,    // Normally 63
 	0xad, 0x8e,
 	0xb0, 0x0b,
-	0xb1, 0x31,
+	0xb1, 0x11, // Phase 2, Phase 1 period in DCLK. (was 0x31)
 	0xb3, 0xf0,
 	0x8a, 100,
 	0x8b, 100,
 	0x8c, 100,
 	0xbb, 0x3a,
 	0xbe, 0x3e,
-	0x87, 0x0f,
+	0x87, 0xff, // Was 0x0f
 	0x2e,
 	0x81, 150,
 	0x82, 150,
@@ -113,51 +113,73 @@ void PlotAt( int x, int y, int color )
 {
 	static int lastx, lasty;
 
-	static uint8_t rcmd0[] = { 0x75, 0x00 /*Y Coordinate */, 0x00, 0x15, 0x00 /* X coordinate */, 0x00, };
-	rcmd0[1] = lasty;
-	rcmd0[4] = lastx;
-	OLEDSend( rcmd0, sizeof( rcmd0 ) / sizeof( rcmd0[0] ));
-
-	uint8_t mybuffer[3] = { };
-	mybuffer[0] = 0;
-	mybuffer[1] = 0;
-	mybuffer[1] = 0;
-	OLEDFramebuffer( mybuffer, 3 );
-
-	rcmd0[1] = lasty+1;
-	rcmd0[4] = lastx;
-	OLEDSend( rcmd0, sizeof( rcmd0 ) / sizeof( rcmd0[0] ));
-	OLEDFramebuffer( mybuffer, 3 );
+	color = ((color&1)?0xe0:0x00) | ((color&2)?0x1c:0) | ((color&4)?0x03:0);
 
 
-	static uint8_t rcmd[] = {
-		0xa1, 0x00 /*1*/,
-		0xa2, 0x10 /*3 (Y)*/,
-		0x75, 0x00 /*5*/, 0x00,
-		0x15, 0x00 /*8*/, 0x00,
-	};
-	rcmd[5] = y;
-	rcmd[8] = x;
-	rcmd[1] = y;//((frame>>8)&0x3f);
-	rcmd[3] = y;//((frame>>8)&0x3f);
-	OLEDSend( rcmd, sizeof( rcmd ) / sizeof( rcmd[0] ));
+	#define CLOCKDATA( x ) \
+		funDigitalWrite( SSD1331_E, 1 ); \
+		ADD_N_NOPS(1); \
+		SSD1331_PORT->OUTDR = (x); \
+		ADD_N_NOPS(1); \
+		funDigitalWrite( SSD1331_E, 0 );
 
-	mybuffer[0] = color;
-	mybuffer[1] = color;
-	mybuffer[2] = color;
-	OLEDFramebuffer( mybuffer, 3 );
+	funDigitalWrite( SSD1331_DC, 0 ); // 0 Command mode, 1 Data mode (D/C#)
+	funDigitalWrite( SSD1331_WR, 0 );  // 0 Write, 1 Read
+	funDigitalWrite( SSD1331_CS, 0 );
 
-	rcmd[5] = y+1;
-	OLEDSend( rcmd, sizeof( rcmd ) / sizeof( rcmd[0] ));
+	#define VERTDUB 1
+	//#define VERTDUB 1
 
-	OLEDFramebuffer( mybuffer, 3 );
+	for( int offset = 0; offset < VERTDUB; offset++ )
+	{
+		// Zero out both line and bit
+		funDigitalWrite( SSD1331_DC, 0 ); // 0 Command mode, 1 Data mode (D/C#)
+		CLOCKDATA( 0x75 );
+		CLOCKDATA( lasty+offset );
+		CLOCKDATA( 0 );
+		CLOCKDATA( 0x15 );
+		CLOCKDATA( lastx );
+		CLOCKDATA( 0 );
+		funDigitalWrite( SSD1331_DC, 1 ); // 0 Command mode, 1 Data mode (D/C#)
+		CLOCKDATA( 0 );
+	}
+	funDigitalWrite( SSD1331_CS, 1 );
 
+	// Update the new location and prepare for write.
+	funDigitalWrite( SSD1331_DC, 0 );
+	funDigitalWrite( SSD1331_CS, 0 );
+	CLOCKDATA( 0xa1 );
+	CLOCKDATA( y );
+	CLOCKDATA( 0xa2 );
+	CLOCKDATA( y );
+
+	for( int offset = 0; offset < VERTDUB; offset++ )
+	{
+		funDigitalWrite( SSD1331_DC, 0 );
+		CLOCKDATA( 0x75 );
+		CLOCKDATA( y + offset );
+		CLOCKDATA( 0 );
+		CLOCKDATA( 0x15 );
+		CLOCKDATA( x );
+		CLOCKDATA( 0 );
+		funDigitalWrite( SSD1331_DC, 1 );
+		CLOCKDATA( color );
+	}
+	funDigitalWrite( SSD1331_CS, 1 );
 	lastx = x;
 	lasty = y;
 }
 
 uint8_t rainbow( unsigned v )
 {
+	unsigned rhue = (v&0xff);
+	if( rhue < 43 ) return 0x01;
+	if( rhue < 85 ) return 0x03;
+	if( rhue < 128 ) return 0x02;
+	if( rhue < 171 ) return 0x06;
+	if( rhue < 231 ) return 0x04;
+	else return 0x05;
+#if 0
 	unsigned rhue = (v&0xff)*6;
 	int r = 0;
 	int g = 0;
@@ -194,6 +216,7 @@ uint8_t rainbow( unsigned v )
 	}
 
 	return ((r>>5) << 5) | (g>>5)<<2 | (b>>6);
+#endif
 }
 
 int main()
@@ -229,6 +252,7 @@ int main()
 	// initialize OLED
 	OLEDSend( ssd1331_init_array, sizeof( ssd1331_init_array ) );
 
+	// Zero out framebuffer
 	for( int i = 0; i < sizeof( framebuffer ) / sizeof( framebuffer[0] ); i++ )
 	{
 		// brrrrrggg
@@ -237,18 +261,25 @@ int main()
 	OLEDFramebuffer( framebuffer, sizeof( framebuffer ) / sizeof( framebuffer[0] ));
 
 
-	int frame = 0;
 
-/* Leave framebuffer mode */
+	// Significantly reduce GS1..GS63 timings.
+	// This speeds up the display a ton.
+	// Shrinking these numbers speeds up the display
+	// but decreases brightness.
+	static uint8_t gsconfig[64];
+	gsconfig[0] = 0xb8;
+	int i;
+	for( i = 1; i < 64; i++ )
+		gsconfig[i] = (i>4)?7:0;
+	OLEDSend( gsconfig, sizeof( gsconfig ) / sizeof( gsconfig[0] ));
 
-#if 1
+	// Enable single-row mode.
 	static uint8_t rcmd_a[] = {
 		0xa8, 1 // MUX ratio = 1
 	};
 	OLEDSend( rcmd_a, sizeof( rcmd_a ) / sizeof( rcmd_a[0] ));
-#endif
 
-
+	unsigned frame;
 
 	int a = 0;
 	int b = 15<<16;
@@ -256,33 +287,59 @@ int main()
 	int aPrime = 0;
 	int bPrime = 15<<16;
 
+	uint32_t clksper = Ticks_from_Us( 25 );
+	uint32_t next = SysTick->CNT;
+
 	while(1)
 	{
+		// Modes:
+		//  0: flower
+		//  1: scan
+		int mode = 0;
+		if( mode == 0 )
+		{
+			int lastbPrime = bPrime;
 
-		int lastb = b;
-		int lastbPrime = bPrime;
+			// 1>>5 = 0.031250 -> 3.1415926*2.0 / 0.031250 = 201.06176
+			// Instead I want to target 6*32 or 96*2 edges... well 95*2. -> (b>>5)+(b>>9)-(b>>13)
+			// What about 10*32?
+			a = a + ((b>>5)+(b>>15));
+			b = b - ((a>>5)+(a>>15));
 
-		// 1>>5 = 0.031250 -> 3.1415926*2.0 / 0.031250 = 201.06176
-		// Instead I want to target 6*32 or 96*2 edges... well 95*2. -> (b>>5)+(b>>9)-(b>>13)
-		// What about 10*32?
-		a = a + ((b>>5)+(b>>12));
-		b = b - ((a>>5)+(a>>12));
+			aPrime = aPrime + ((bPrime>>8));
+			bPrime = bPrime - ((aPrime>>8));
 
-		aPrime = aPrime + ((bPrime>>8));
-		bPrime = bPrime - ((aPrime>>8));
+			int sPrime = (aPrime)>>16;
+			int cPrime = (bPrime+lastbPrime)>>17;
 
-		int sPrime = (aPrime)>>16;
-		int cPrime = (bPrime+lastbPrime)>>17;
+			int s = (a)>>17;
+			int c = (b)>>17; // Wrong
 
-		int s = (a)>>17;
-		int c = (b+last)>>17;
+			int x = 48 + s+sPrime;
+			int y = 32 + c+cPrime;
 
-		int x = 48 + s+sPrime;
-		int y = 32 + c+cPrime;
+			unsigned rr = frame * 1375521;
+			PlotAt( x, y, rainbow((frame*732)>>8) );
+			frame++;
 
-		PlotAt( x, y, rainbow((frame*30000)>>16) );
-		frame++;
-		Delay_Us(30);
+			clksper = Ticks_from_Us( 18 );
+		}
+		else if( mode == 1 )
+		{
+			int x, y;
+			clksper = Ticks_from_Us( 18 );
+			next = SysTick->CNT;
+			for( y = 0; y < 64; y++ )
+			for( x = 0; x < 96; x++ )
+			{
+				PlotAt( x, y, x );
+				while( TimeElapsed32( SysTick->CNT, next ) < 0 );
+				next += clksper;
+			}
+		}
+
+		while( TimeElapsed32( SysTick->CNT, next ) < 0 );
+		next += clksper;
 	}
 }
 
