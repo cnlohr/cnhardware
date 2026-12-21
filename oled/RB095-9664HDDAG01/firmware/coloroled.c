@@ -23,28 +23,66 @@ const uint8_t ssd1331_init_array[] = {
 	0xa8, 63,    // Normally 63
 	0xad, 0x8e,
 	0xb0, 0x0b,
-	0xb1, 0x31, // Phase 2, Phase 1 period in DCLK. (was 0x31)
+	0xb1, 0x11, // Phase 2, Phase 1 period in DCLK. (was 0x31)
 	0xb3, 0xf0,
-	0x8a, 100,
-	0x8b, 100,
-	0x8c, 100,
-	0xbb, 0x3a,
-	0xbe, 0x3e,
-	0x87, 0xff, // Was 0x0f
-	0x2e,
-	0x81, 150,
-	0x82, 150,
-	0x83, 150,
-	0xa4,
-	0xa0, 0x32,
+	0x8a, 0xff, // was 100 Set Second Pre-charge Speed
+	0x8b, 0xff, // was 100 Set Second Pre-charge Speed
+	0x8c, 0xff, // was 100 Set Second Pre-charge Speed
+	0xbb, 0xff, // Controls phase 2. (Was 3a) (no visible difference)
+	0xbe, 0x3e, // TODO: revisit - does ths actually improve brightness?
+	0x87, 0x0f, // Was 0x0f  (00 dimmer than 0x0f)
+	0x2e, // Deactivate scrolling
+	0x81, 0xff, // Contrast (???)
+	0x82, 0xff,
+	0x83, 0xff,
+	0xa4, // Normal display
+	0xa0, 0x32, // Lots of config -> Horizontal Increment, invert column. Scan + Color Format.
+
+	// Not useful
+	//0xab, // Configure dim mode setting
+	//0xff, 0, 0, 0 ,31,
+
 	0xaf
 };
+
+/* Undocumented instructions:
+	0x21: Does something to trigger persistent dot inbetween updates.
+	0x22: ^^ Does VERY WACKY stuff (seems not-useful) when updating at end of frame.
+	0x2f -> X = super gltichout awesome.
+	0xa3: weird blanking when done at end? ?? Not useful?
+	0xa5: Pure white. (Expected)
+	0xa6: all off. (Expected)
+	0xa7: all white (Expected)
+	0xa8: all off / some dots. (Multiplex ratio)
+	0xa9: all off / normal on. << Interesting >> Still have not yet figured it out
+
+	0xb1: OFf == ???? Doesn't seem useful.
+	0xb3: Slow crawl < The normal osc / div reg
+
+	0xb8: Crazy freakout.
+	0xb9: slow crawl -> Overrides with built-in grey table.
+	0xbe: greyish brighter (Changes voltage)
+	0xd1: -->>????
+	0xd2: dim/bright (But weird lines)  (Interesting, have not found use yet)
+*/
+// Secret modes:
+//	 8d..9f = Nothing, pretty confident.
+//   bx -> Nothing
+//    0xaa -> Confusing locks things to top 2 rows.
+//       if not locked, causes weird streaks.
+//		CLOCKDATA( 0x7f );
+//		CLOCKDATA( 0x00 );
+
 
 uint8_t framebuffer[96*64];
 
 int last = 0;
+//int adv = 0;
+int do_reset;
 void handle_debug_input( int numbytes, uint8_t * data )
 {
+	do_reset = 1;
+	//printf( "%d\n", data[0] );
 	last = data[0];
 }
 
@@ -134,12 +172,10 @@ void PlotAt( int x, int y, int color )
 	{
 		// Zero out both line and bit
 		funDigitalWrite( SSD1331_DC, 0 ); // 0 Command mode, 1 Data mode (D/C#)
-		CLOCKDATA( 0x75 );
-		CLOCKDATA( lasty+offset );
-		CLOCKDATA( 0 );
 		CLOCKDATA( 0x15 );
 		CLOCKDATA( lastx );
 		CLOCKDATA( 0 );
+
 		funDigitalWrite( SSD1331_DC, 1 ); // 0 Command mode, 1 Data mode (D/C#)
 		CLOCKDATA( 0 );
 	}
@@ -148,23 +184,20 @@ void PlotAt( int x, int y, int color )
 	// Update the new location and prepare for write.
 	funDigitalWrite( SSD1331_DC, 0 );
 	funDigitalWrite( SSD1331_CS, 0 );
-	CLOCKDATA( 0xa1 );
-	CLOCKDATA( y );
 	CLOCKDATA( 0xa2 );
 	CLOCKDATA( y );
 
 	for( int offset = 0; offset < VERTDUB; offset++ )
 	{
 		funDigitalWrite( SSD1331_DC, 0 );
-		CLOCKDATA( 0x75 );
-		CLOCKDATA( y + offset );
-		CLOCKDATA( 0 );
 		CLOCKDATA( 0x15 );
 		CLOCKDATA( x );
 		CLOCKDATA( 0 );
 		funDigitalWrite( SSD1331_DC, 1 );
 		CLOCKDATA( color );
 	}
+
+
 	funDigitalWrite( SSD1331_CS, 1 );
 	lastx = x;
 	lasty = y;
@@ -232,12 +265,12 @@ void PlotAtSubpixel( int xd256, int yd256, int color )
 	{
 		// Zero out both line and bit
 		funDigitalWrite( SSD1331_DC, 0 ); // 0 Command mode, 1 Data mode (D/C#)
-		CLOCKDATA( 0x75 );
-		CLOCKDATA( lasty+offset );
-		CLOCKDATA( 0 );
 		CLOCKDATA( 0x15 );
 		CLOCKDATA( lastx );
 		CLOCKDATA( lastx+1 );
+
+		CLOCKDATA( 0xaf );
+
 		funDigitalWrite( SSD1331_DC, 1 ); // 0 Command mode, 1 Data mode (D/C#)
 		CLOCKDATA( 0 );
 		CLOCKDATA( 0 );
@@ -247,24 +280,23 @@ void PlotAtSubpixel( int xd256, int yd256, int color )
 	// Update the new location and prepare for write.
 	funDigitalWrite( SSD1331_DC, 0 );
 	funDigitalWrite( SSD1331_CS, 0 );
-	CLOCKDATA( 0xa1 );
-	CLOCKDATA( y );
 	CLOCKDATA( 0xa2 );
 	CLOCKDATA( y );
 
 	for( int offset = 0; offset < VERTDUB; offset++ )
 	{
 		funDigitalWrite( SSD1331_DC, 0 );
-		CLOCKDATA( 0x75 );
-		CLOCKDATA( y + offset );
-		CLOCKDATA( 0 );
 		CLOCKDATA( 0x15 );
 		CLOCKDATA( x );
 		CLOCKDATA( x+1 );
+
 		funDigitalWrite( SSD1331_DC, 1 );
 		CLOCKDATA( colorF );
 		CLOCKDATA( colorS );
 	}
+
+		funDigitalWrite( SSD1331_DC, 0 );
+		CLOCKDATA( 0xaf );
 	funDigitalWrite( SSD1331_CS, 1 );
 	lastx = x;
 	lasty = y;
@@ -322,8 +354,12 @@ uint8_t rainbow( unsigned v )
 
 int main()
 {
+//	adv = 0x21<<1;
 	SystemInit();
+	SetupDebugPrintf();
 	funGpioInitAll();
+
+go_reset:
 
 	funPinMode( SSD1331_BS1, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP );
 	funPinMode( SSD1331_BS2, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP );
@@ -376,7 +412,8 @@ int main()
 
 	// Enable single-row mode.
 	static uint8_t rcmd_a[] = {
-		0xa8, 1 // MUX ratio = 1
+		0xa8, 1, // MUX ratio = 1
+		0x75, 0, 0, // Only update line 0.
 	};
 	OLEDSend( rcmd_a, sizeof( rcmd_a ) / sizeof( rcmd_a[0] ));
 
@@ -397,11 +434,10 @@ int main()
 		//  0: flower
 		//  1: scan
 		//  2: line
-		int mode = 0;
+		int mode = 2;
 		if( mode == 0 )
 		{
 			int lastbPrime = bPrime;
-
 			// 1>>5 = 0.031250 -> 3.1415926*2.0 / 0.031250 = 201.06176
 			// Instead I want to target 6*32 or 96*2 edges... well 95*2. -> (b>>5)+(b>>9)-(b>>13)
 			// What about 10*32?
@@ -421,7 +457,8 @@ int main()
 			int y = (32<<8) + c+cPrime;
 
 			unsigned rr = frame * 1375521;
-			PlotAtSubpixel( x, y, rainbow((frame*733)>>8) );
+			//PlotAtSubpixel( x, y, rainbow((frame*733)>>8) );
+			PlotAtSubpixel( x, y, rainbow((frame*285)>>8) );
 			frame++;
 
 			clksper = Ticks_from_Us( 23 );
@@ -429,12 +466,12 @@ int main()
 		else if( mode == 1 )
 		{
 			int x, y;
-			clksper = Ticks_from_Us( 23 );
+			clksper = Ticks_from_Us( 10 );
 			next = SysTick->CNT;
 			for( y = 0; y < 64; y++ )
 			for( x = 0; x < 96; x++ )
 			{
-				PlotAt( x, y, x );
+				PlotAt( x, y, 0xff );
 				while( TimeElapsed32( SysTick->CNT, next ) < 0 );
 				next += clksper;
 			}
@@ -474,6 +511,14 @@ int main()
 
 		while( TimeElapsed32( SysTick->CNT, next ) < 0 );
 		next += clksper;
+		poll_input();
+		if( do_reset )
+		{
+//			adv++;
+//			printf( "Mode: %02x %d\n", adv>>1, adv &1 );
+			do_reset = 0;
+			goto go_reset;
+		}
 	}
 }
 
