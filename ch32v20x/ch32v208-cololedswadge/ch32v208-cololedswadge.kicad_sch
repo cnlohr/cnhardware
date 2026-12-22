@@ -7227,9 +7227,9 @@
 		)
 		(uuid "3ec86e31-bab7-4c46-9d5b-c7b8d39cbead")
 	)
-	(text "6a/6b (8-bit) address\n0x35 (7-bit address)"
+	(text "6a/6b (8-bit) address\n0x35 (7-bit address)\n\nor C32969674"
 		(exclude_from_sim no)
-		(at 155.448 185.674 0)
+		(at 155.194 189.23 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7247,7 +7247,7 @@
 		)
 		(uuid "9743e7c0-5a5c-4ee1-88b0-535f76b82704")
 	)
-	(text "Consider C17496470 for LSM6, for eco\n0xd4/0xd5 (8-bit)\n0x6b (7-bit)"
+	(text "Consider C17496470 for LSM6, for eco\n0xd4/0xd5 (8-bit)\n0x6b (7-bit)\nOR: C3021082"
 		(exclude_from_sim no)
 		(at 109.22 191.77 0)
 		(effects
@@ -7292,6 +7292,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "60feede1-f5c4-4841-b954-5a5554a13023")
+	)
+	(junction
+		(at 64.77 167.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "77b8f850-0cef-4329-951f-6fab94789f08")
 	)
 	(junction
 		(at 116.84 59.69)
@@ -7805,6 +7811,16 @@
 	)
 	(wire
 		(pts
+			(xy 62.23 167.64) (xy 64.77 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a72dbbf4-f9a8-4f0f-a129-2cf9e7c1e65c")
+	)
+	(wire
+		(pts
 			(xy 85.09 132.08) (xy 85.09 127)
 		)
 		(stroke
@@ -7922,6 +7938,16 @@
 			(type default)
 		)
 		(uuid "d4799846-7d6a-4b45-849c-9da4cbfb49db")
+	)
+	(wire
+		(pts
+			(xy 62.23 160.02) (xy 64.77 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d4ab2776-f0e9-4c9f-bdf8-f21f6f8f3946")
 	)
 	(wire
 		(pts
@@ -8499,7 +8525,7 @@
 	)
 	(global_label "MICPOWER"
 		(shape input)
-		(at 64.77 160.02 180)
+		(at 62.23 160.02 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8509,7 +8535,7 @@
 		)
 		(uuid "54178f19-30a9-4c32-a94c-b611e411641b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 51.9877 160.02 0)
+			(at 49.4477 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10495,7 +10521,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -16063,9 +16089,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "51967736-8096-44e9-91fb-23f706300b80")
@@ -16112,17 +16138,6 @@
 			)
 		)
 		(property "Description" ""
-			(at 36.83 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C42400804"
 			(at 36.83 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -16498,6 +16513,110 @@
 	)
 	(symbol
 		(lib_id "Device:R")
+		(at 62.23 163.83 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5b91f999-56cc-45d3-8003-427c87c0d95a")
+		(property "Reference" "R13"
+			(at 64.77 162.5599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "5.1k"
+			(at 64.77 165.0999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 64.008 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 62.23 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 62.23 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25905"
+			(at 62.23 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KLC_S3.3" ""
+			(at 62.23 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "320ffa8a-f659-4c4a-8bd3-3dbd0daf9528")
+		)
+		(pin "2"
+			(uuid "0191c4d9-cbc6-4f6e-b936-7695a0abad12")
+		)
+		(instances
+			(project "ch32v208-cololedswadge"
+				(path "/28abe3ed-3112-4ae9-acd4-3d964436c07e"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
 		(at 156.21 158.75 180)
 		(unit 1)
 		(body_style 1)
@@ -16599,8 +16718,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_02x03_Odd_Even")
-		(at 224.79 87.63 0)
-		(mirror y)
+		(at 222.25 87.63 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16629,8 +16747,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical"
-			(at 224.79 87.63 0)
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_2x03_P2.54mm_Vertical"
+			(at 222.25 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16641,7 +16759,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 224.79 87.63 0)
+			(at 222.25 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16652,7 +16770,7 @@
 			)
 		)
 		(property "Description" "Generic connector, double row, 02x03, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 224.79 87.63 0)
+			(at 222.25 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18813,7 +18931,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C42400804"
+		(property "LCSC" ""
 			(at 36.83 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -19042,7 +19160,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C41785564"
+		(property "LCSC" "C3021082"
 			(at 110.49 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -19844,9 +19962,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a3e54eca-ba7b-4d3b-b4e0-75452f889918")
@@ -19903,17 +20021,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C42400804"
-			(at 36.83 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "KLC_S3.3" ""
 			(at 36.83 160.02 0)
 			(hide yes)
@@ -19946,7 +20053,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -20773,7 +20880,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b4ff639d-df68-47f7-98d8-df5baccd5423")
@@ -22163,9 +22270,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c6354ac7-4ac7-4798-804f-f618921fe55f")
@@ -23041,7 +23148,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C3715882"
+		(property "LCSC" "C3716049"
 			(at 153.67 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -24894,7 +25001,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
