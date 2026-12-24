@@ -20,8 +20,13 @@ int main()
 		int j;
 		fprintf( fo, "\t{ " );
 		for( j = 0; j < w*h; j++ )
-			fprintf( fo, "0x%04x, ", data[j] );
-		fprintf( fo, "}," );
+		{
+			uint8_t r = data[j*4+0] >> 3;
+			uint8_t g = data[j*4+1] >> 2;
+			uint8_t b = data[j*4+2] >> 3;
+			fprintf( fo, "0x%04x,%s", (r<<11)|(g<<5)|b, ((j&0x7)==7)?"\n\t  ":" " );
+		}
+		fprintf( fo, "},\n" );
 		stbi_image_free( data );
 	}
 	fprintf( fo, "};\n" );
