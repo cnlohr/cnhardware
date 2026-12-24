@@ -434,7 +434,7 @@ go_reset:
 		//  0: flower
 		//  1: scan
 		//  2: line
-		int mode = 2;
+		int mode = 0;
 		if( mode == 0 )
 		{
 			int lastbPrime = bPrime;
@@ -461,7 +461,7 @@ go_reset:
 			PlotAtSubpixel( x, y, rainbow((frame*285)>>8) );
 			frame++;
 
-			clksper = Ticks_from_Us( 23 );
+			clksper = Ticks_from_Us( 13 );
 		}
 		else if( mode == 1 )
 		{
@@ -479,7 +479,7 @@ go_reset:
 		else if( mode == 2 )
 		{
 			int x, y;
-			clksper = Ticks_from_Us( 46 );
+			clksper = Ticks_from_Us( 16 );
 			next = SysTick->CNT;
 
 			int dx = 14;
