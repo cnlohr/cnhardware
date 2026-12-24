@@ -1,6 +1,13 @@
 
 #include "ch32fun.h"
 #include <stdio.h>
+#include "piggy.h"
+
+#include "iSLER.h"
+
+#define PHY_MODE       PHY_1M
+#define ACCESS_ADDRESS 0xa5c73a5a // Picked randomly but does follow the rules.
+int currentChannel = 7;
 
 // For parallel-mode SSD1331
 
@@ -17,26 +24,27 @@
 
 const uint8_t ssd1331_init_array[] = {
 	0xae,
-	0xa0, 0x72,
+	0xa0, 0x72 ^ 0x12, // rotate image 180
 	0xa1, 0x00,
 	0xa2, 0x00,
 	0xa8, 63,    // Normally 63
 	0xad, 0x8e,
 	0xb0, 0x0b,
-	0xb1, 0x11, // Phase 2, Phase 1 period in DCLK. (was 0x31)
+	0xb1, 0x11, // Standard timing is 0x31 - we are reducing the precharge
 	0xb3, 0xf0,
-	0x8a, 0xff, // was 100 Set Second Pre-charge Speed
-	0x8b, 0xff, // was 100 Set Second Pre-charge Speed
-	0x8c, 0xff, // was 100 Set Second Pre-charge Speed
-	0xbb, 0xff, // Controls phase 2. (Was 3a) (no visible difference)
-	0xbe, 0x3e, // TODO: revisit - does ths actually improve brightness?
-	0x87, 0x0f, // Was 0x0f  (00 dimmer than 0x0f)
+	0x8a, 100, // was 100 Set Second Pre-charge Speed
+	0x8b, 100, // was 100 Set Second Pre-charge Speed
+	0x8c, 100, // was 100 Set Second Pre-charge Speed
+	0xbb, 0x3a, // Controls phase 2. (Was 3a) (no visible difference)
+	0xbe, 0x3e,
+	0x87, 0x00, // Was 0x0f  (00 dimmer than 0x0f)
 	0x2e, // Deactivate scrolling
-	0x81, 0xff, // Contrast (???)
-	0x82, 0xff,
-	0x83, 0xff,
+	0x81, 150, // Contrast (???)
+	0x82, 150,
+	0x83, 150,
 	0xa4, // Normal display
-	0xa0, 0x32, // Lots of config -> Horizontal Increment, invert column. Scan + Color Format.
+
+//	0xa0, 0x32, // Lots of config -> Horizontal Increment, invert column. Scan + Color Format.
 
 	// Not useful
 	//0xab, // Configure dim mode setting
@@ -45,46 +53,10 @@ const uint8_t ssd1331_init_array[] = {
 	0xaf
 };
 
-/* Undocumented instructions:
-	0x21: Does something to trigger persistent dot inbetween updates.
-	0x22: ^^ Does VERY WACKY stuff (seems not-useful) when updating at end of frame.
-	0x2f -> X = super gltichout awesome.
-	0xa3: weird blanking when done at end? ?? Not useful?
-	0xa5: Pure white. (Expected)
-	0xa6: all off. (Expected)
-	0xa7: all white (Expected)
-	0xa8: all off / some dots. (Multiplex ratio)
-	0xa9: all off / normal on. << Interesting >> Still have not yet figured it out
-
-	0xb1: OFf == ???? Doesn't seem useful.
-	0xb3: Slow crawl < The normal osc / div reg
-
-	0xb8: Crazy freakout.
-	0xb9: slow crawl -> Overrides with built-in grey table.
-	0xbe: greyish brighter (Changes voltage)
-	0xd1: -->>????
-	0xd2: dim/bright (But weird lines)  (Interesting, have not found use yet)
-*/
-// Secret modes:
-//	 8d..9f = Nothing, pretty confident.
-//   bx -> Nothing
-//    0xaa -> Confusing locks things to top 2 rows.
-//       if not locked, causes weird streaks.
-//		CLOCKDATA( 0x7f );
-//		CLOCKDATA( 0x00 );
-
-
-uint8_t framebuffer[96*64];
+uint16_t framebuffer[96*64];
 
 int last = 0;
-//int adv = 0;
-int do_reset;
-void handle_debug_input( int numbytes, uint8_t * data )
-{
-	do_reset = 1;
-	//printf( "%d\n", data[0] );
-	last = data[0];
-}
+
 
 void OLEDSend( const uint8_t * buffer, unsigned blen )
 {
@@ -112,7 +84,7 @@ void OLEDSend( const uint8_t * buffer, unsigned blen )
 }
 
 
-void OLEDFramebuffer( const uint8_t * buffer, unsigned blen )
+void OLEDFramebuffer( const uint16_t * buffer, unsigned blen )
 {
 	funDigitalWrite( SSD1331_DC, 1 ); // 0 Command mode, 1 Data mode (D/C#)
 	SSDELAY;
@@ -135,6 +107,12 @@ void OLEDFramebuffer( const uint8_t * buffer, unsigned blen )
 */
 		funDigitalWrite( SSD1331_E, 1 );
 		SSDELAY;
+		SSD1331_PORT->OUTDR = v >> 8;
+		SSDELAY;
+		funDigitalWrite( SSD1331_E, 0 );
+		SSDELAY;
+		funDigitalWrite( SSD1331_E, 1 );
+		SSDELAY;
 		SSD1331_PORT->OUTDR = v & 0xff;
 		SSDELAY;
 		funDigitalWrite( SSD1331_E, 0 );
@@ -147,162 +125,6 @@ void OLEDFramebuffer( const uint8_t * buffer, unsigned blen )
 }
 
 
-int lastx, lasty;
-
-void PlotAt( int x, int y, int color )
-{
-	color = ((color&1)?0xe0:0x00) | ((color&2)?0x1c:0) | ((color&4)?0x03:0);
-
-
-	#define CLOCKDATA( x ) \
-		funDigitalWrite( SSD1331_E, 1 ); \
-		ADD_N_NOPS(1); \
-		SSD1331_PORT->OUTDR = (x); \
-		ADD_N_NOPS(1); \
-		funDigitalWrite( SSD1331_E, 0 );
-
-	funDigitalWrite( SSD1331_DC, 0 ); // 0 Command mode, 1 Data mode (D/C#)
-	funDigitalWrite( SSD1331_WR, 0 );  // 0 Write, 1 Read
-	funDigitalWrite( SSD1331_CS, 0 );
-
-	#define VERTDUB 1
-	//#define VERTDUB 1
-
-	for( int offset = 0; offset < VERTDUB; offset++ )
-	{
-		// Zero out both line and bit
-		funDigitalWrite( SSD1331_DC, 0 ); // 0 Command mode, 1 Data mode (D/C#)
-		CLOCKDATA( 0x15 );
-		CLOCKDATA( lastx );
-		CLOCKDATA( 0 );
-
-		funDigitalWrite( SSD1331_DC, 1 ); // 0 Command mode, 1 Data mode (D/C#)
-		CLOCKDATA( 0 );
-	}
-	funDigitalWrite( SSD1331_CS, 1 );
-
-	// Update the new location and prepare for write.
-	funDigitalWrite( SSD1331_DC, 0 );
-	funDigitalWrite( SSD1331_CS, 0 );
-	CLOCKDATA( 0xa2 );
-	CLOCKDATA( y );
-
-	for( int offset = 0; offset < VERTDUB; offset++ )
-	{
-		funDigitalWrite( SSD1331_DC, 0 );
-		CLOCKDATA( 0x15 );
-		CLOCKDATA( x );
-		CLOCKDATA( 0 );
-		funDigitalWrite( SSD1331_DC, 1 );
-		CLOCKDATA( color );
-	}
-
-
-	funDigitalWrite( SSD1331_CS, 1 );
-	lastx = x;
-	lasty = y;
-}
-
-// X, Y are in 1/256ths of a pixel.
-void PlotAtSubpixel( int xd256, int yd256, int color )
-{
-	static int residualX, residualY;
-
-	residualX += xd256;
-	int x3 = residualX;
-	int x = residualX>>8;
-	residualX -= x<<8;
-
-	residualY += yd256;
-	int y = residualY>>8;
-	residualY -= y<<8;
-
-	// y is now sub-selected.
-	int colorF = 0;
-	int colorS = 0;
-
-	int x3d = x3 & 0xff;
-
-	if( y >= 0 && y < 64 && x >= 0 && x < 91 )
-	{
-		if( x3d < 85 )
-		{
-			// RGB in base cell
-			colorF = color;
-		}
-		else if( x3d < 171 )
-		{
-			// GB in first cell, R in second
-			colorF = color & 6;
-			colorS = color & 1;
-		}
-		else
-		{
-			// B in first cell RG in second.
-			colorF = color & 4;
-			colorS = color & 3;
-		}
-	}
-
-	colorF = ((colorF&1)?0xe0:0x00) | ((colorF&2)?0x1c:0) | ((colorF&4)?0x03:0);
-	colorS = ((colorS&1)?0xe0:0x00) | ((colorS&2)?0x1c:0) | ((colorS&4)?0x03:0);
-
-	#define CLOCKDATA( VAL ) \
-		funDigitalWrite( SSD1331_E, 1 ); \
-		ADD_N_NOPS(0); \
-		SSD1331_PORT->OUTDR = (VAL); \
-		ADD_N_NOPS(0); \
-		funDigitalWrite( SSD1331_E, 0 );
-
-	funDigitalWrite( SSD1331_DC, 0 ); // 0 Command mode, 1 Data mode (D/C#)
-	funDigitalWrite( SSD1331_WR, 0 );  // 0 Write, 1 Read
-	funDigitalWrite( SSD1331_CS, 0 );
-
-	#define VERTDUB 1
-	//#define VERTDUB 1
-
-	for( int offset = 0; offset < VERTDUB; offset++ )
-	{
-		// Zero out both line and bit
-		funDigitalWrite( SSD1331_DC, 0 ); // 0 Command mode, 1 Data mode (D/C#)
-		CLOCKDATA( 0x15 );
-		CLOCKDATA( lastx );
-		CLOCKDATA( lastx+1 );
-
-		CLOCKDATA( 0xaf );
-
-		funDigitalWrite( SSD1331_DC, 1 ); // 0 Command mode, 1 Data mode (D/C#)
-		CLOCKDATA( 0 );
-		CLOCKDATA( 0 );
-	}
-	funDigitalWrite( SSD1331_CS, 1 );
-
-	// Update the new location and prepare for write.
-	funDigitalWrite( SSD1331_DC, 0 );
-	funDigitalWrite( SSD1331_CS, 0 );
-	CLOCKDATA( 0xa2 );
-	CLOCKDATA( y );
-
-	for( int offset = 0; offset < VERTDUB; offset++ )
-	{
-		funDigitalWrite( SSD1331_DC, 0 );
-		CLOCKDATA( 0x15 );
-		CLOCKDATA( x );
-		CLOCKDATA( x+1 );
-
-		funDigitalWrite( SSD1331_DC, 1 );
-		CLOCKDATA( colorF );
-		CLOCKDATA( colorS );
-	}
-
-		funDigitalWrite( SSD1331_DC, 0 );
-		CLOCKDATA( 0xaf );
-	funDigitalWrite( SSD1331_CS, 1 );
-	lastx = x;
-	lasty = y;
-}
-
-
 uint8_t rainbow( unsigned v )
 {
 	unsigned rhue = (v&0xff);
@@ -312,54 +134,25 @@ uint8_t rainbow( unsigned v )
 	if( rhue < 171 ) return 0x06;
 	if( rhue < 231 ) return 0x04;
 	else return 0x05;
-#if 0
-	unsigned rhue = (v&0xff)*6;
-	int r = 0;
-	int g = 0;
-	int b = 0;
-	if( rhue < 256 )
-	{
-		r = 255;
-		g = 255 - rhue; // Yellow -> Red
-	}
-	else if( rhue < 512 )
-	{
-		r = 255;    // Red -> Purple
-		b = rhue - 256;
-	}
-	else if( rhue < 768 )
-	{
-		b = 255;    // Purple -> Blue
-		r = 255 - (rhue - 512);
-	}
-	else if( rhue < 1024 )
-	{
-		b = 255;    // Blue -> Cyan
-		g = (rhue - 768);
-	}
-	else if( rhue < 1280 )
-	{
-		g = 255;    // Cyan -> Green
-		b = 255 - (rhue - 1024);
-	}
-	else
-	{
-		g = 255;    // Green -> Yellow
-		r = (rhue - 1280);
-	}
+}
 
-	return ((r>>5) << 5) | (g>>5)<<2 | (b>>6);
-#endif
+uint8_t adv_data[] = {
+	0x02, 0x0c, // header for LL: PDU + frame length
+	0x66, 0x55, 0x44, 0x33, 0x22, 0x11, // MAC (reversed)
+	0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa,
+	0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, }; // Payload
+
+void SetupRadio()
+{
+	//memcpy( &adv_data[2], ROM_CFG_MAC_ADDR, 6 );
+	iSLERInit(LL_TX_POWER_0_DBM);
+	iSLERRX(ACCESS_ADDRESS, currentChannel, PHY_MODE);
 }
 
 int main()
 {
-//	adv = 0x21<<1;
 	SystemInit();
-	SetupDebugPrintf();
 	funGpioInitAll();
-
-go_reset:
 
 	funPinMode( SSD1331_BS1, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP );
 	funPinMode( SSD1331_BS2, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP );
@@ -393,16 +186,15 @@ go_reset:
 	for( int i = 0; i < sizeof( framebuffer ) / sizeof( framebuffer[0] ); i++ )
 	{
 		// brrrrrggg
-		framebuffer[i] =  0;//(i % 97 == 0) ? (1<<(i&0x7)) : 0;
+		framebuffer[i] = 0x0000;//(i % 97 == 0) ? (1<<(i&0x7)) : 0;
 	}
 	OLEDFramebuffer( framebuffer, sizeof( framebuffer ) / sizeof( framebuffer[0] ));
-
-
 
 	// Significantly reduce GS1..GS63 timings.
 	// This speeds up the display a ton.
 	// Shrinking these numbers speeds up the display
 	// but decreases brightness.
+#if 0
 	static uint8_t gsconfig[64];
 	gsconfig[0] = 0xb8;
 	int i;
@@ -410,115 +202,87 @@ go_reset:
 		gsconfig[i] = (i>4)?7:0;
 	OLEDSend( gsconfig, sizeof( gsconfig ) / sizeof( gsconfig[0] ));
 
+
 	// Enable single-row mode.
 	static uint8_t rcmd_a[] = {
 		0xa8, 1, // MUX ratio = 1
 		0x75, 0, 0, // Only update line 0.
 	};
 	OLEDSend( rcmd_a, sizeof( rcmd_a ) / sizeof( rcmd_a[0] ));
-
-	unsigned frame;
-
-	int a = 0;
-	int b = 15<<16;
-
-	int aPrime = 0;
-	int bPrime = 15<<16;
-
-	uint32_t clksper = Ticks_from_Us( 25 );
+#endif
+	unsigned frame = 0;
+	static unsigned heartTimeX[32] = { 
+		-15, 48, 37, 22, 38, 10, 23, 43, -8, 29, 14, -1, 42, 30, 24,
+		8, 43, 14, 37, -10, 20, 19, 9, 45, 13, -4, 35, 1, 15, 18,
+	 };
+	static unsigned heartTime[32] = {
+ 100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,
+ 100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,
+ };
+	unsigned heartTimePlace = 0;
+	uint32_t clksper = Ticks_from_Ms( 50 );
 	uint32_t next = SysTick->CNT;
+
+	SetupRadio();
 
 	while(1)
 	{
-		// Modes:
-		//  0: flower
-		//  1: scan
-		//  2: line
-		int mode = 0;
-		if( mode == 0 )
+		int x, y;
+
+		memset( framebuffer, 0, sizeof( framebuffer ) );
+		const uint16_t * piggyimg = pig[(frame>>2)&3];
+		for( y = 0; y < 64; y++ )
+		for( x = 0; x < 64; x++ )
 		{
-			int lastbPrime = bPrime;
-			// 1>>5 = 0.031250 -> 3.1415926*2.0 / 0.031250 = 201.06176
-			// Instead I want to target 6*32 or 96*2 edges... well 95*2. -> (b>>5)+(b>>9)-(b>>13)
-			// What about 10*32?
-			a = a + ((b>>5)+(b>>15));
-			b = b - ((a>>5)+(a>>15));
-
-			aPrime = aPrime + ((bPrime>>8));
-			bPrime = bPrime - ((aPrime>>8));
-
-			int sPrime = (aPrime)>>8;
-			int cPrime = (bPrime+lastbPrime)>>9;
-
-			int s = (a)>>9;
-			int c = (b)>>9; // Wrong
-
-			int x = (48<<8) + s+sPrime;
-			int y = (32<<8) + c+cPrime;
-
-			unsigned rr = frame * 1375521;
-			//PlotAtSubpixel( x, y, rainbow((frame*733)>>8) );
-			PlotAtSubpixel( x, y, rainbow((frame*285)>>8) );
-			frame++;
-
-			clksper = Ticks_from_Us( 13 );
+			int xo = x+16;
+			int yo = y;
+			uint16_t px = *(piggyimg++);
+			if( px == 0xaaaa ) continue;
+			framebuffer[xo+yo*96] = px;
 		}
-		else if( mode == 1 )
+
+		for( int h = 0; h < 32; h++ )
 		{
-			int x, y;
-			clksper = Ticks_from_Us( 10 );
-			next = SysTick->CNT;
+			int ht = heartTime[h]++;
+			const uint16_t * heartimg = heart;
 			for( y = 0; y < 64; y++ )
-			for( x = 0; x < 96; x++ )
+			for( x = 0; x < 64; x++ )
 			{
-				PlotAt( x, y, 0xff );
-				while( TimeElapsed32( SysTick->CNT, next ) < 0 );
-				next += clksper;
+				int xo = x+heartTimeX[h];
+				int yo = 44+y-ht;
+				uint16_t px = *(heartimg++);
+				if( px == 0xaaaa ) continue;
+				if( yo < 0 || yo > 63 || xo < 0 || xo > 95 ) continue;
+				framebuffer[xo+yo*96] = px;
 			}
 		}
-		else if( mode == 2 )
+
+		OLEDFramebuffer( framebuffer, sizeof( framebuffer ) / sizeof( framebuffer[0] ));
+
+		do
 		{
-			int x, y;
-			clksper = Ticks_from_Us( 16 );
-			next = SysTick->CNT;
-
-			int dx = 14;
-			int dy = 43;
-			x = 32*256;
-			y = 2*256;
-			for( int step = 0; step < 280; step++ )
+			if( rx_ready )
 			{
-				PlotAtSubpixel( x, y, 0xff);//rainbow(step) );
-				while( TimeElapsed32( SysTick->CNT, next ) < 0 );
-				next += clksper;
-				x += dx;
-				y += dy;
-			}
+				uint8_t *frame = (uint8_t*)LLE_BUF;
+				//int rssi = iSLERRSSI();
+				if( iSLERCRCOK() )
+				{
+					static int lastpayload;
+					uint32_t payload1 = *(uint32_t*)(frame+8);
+					uint32_t payload2 = *(uint32_t*)(frame+12);
 
-			dx = -47;
-			dy = 33;
-			x = 80*256;
-			y = 10*256;
-			for( int step = 0; step < 280; step++ )
-			{
-				PlotAtSubpixel( x, y, rainbow(step) );
-				while( TimeElapsed32( SysTick->CNT, next ) < 0 );
-				next += clksper;
-				x += dx;
-				y += dy;
+					if( payload1 != lastpayload && payload1 == ~payload2 )
+					{
+						heartTime[(heartTimePlace++)&0x1f] = 0;
+						lastpayload = payload1;
+					}
+				}
+				iSLERRX(ACCESS_ADDRESS, currentChannel, PHY_MODE);
 			}
-		}
-
-		while( TimeElapsed32( SysTick->CNT, next ) < 0 );
+		} while( TimeElapsed32( SysTick->CNT, next ) < 0 );
 		next += clksper;
 		poll_input();
-		if( do_reset )
-		{
-//			adv++;
-//			printf( "Mode: %02x %d\n", adv>>1, adv &1 );
-			do_reset = 0;
-			goto go_reset;
-		}
+		frame++;
 	}
 }
 
