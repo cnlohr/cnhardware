@@ -22,7 +22,7 @@ int main()
 		//funDigitalWrite( MP,     FUN_HIGH );
 		GPIOC->OUTDR = LEDMASK;
 		GPIOD->OUTDR = (LEDMASK>>8);
-		ADD_N_NOPS( 5 );
+		ADD_N_NOPS( 1 );
 		//funDigitalWrite( MP,     FUN_LOW );
 		GPIOC->OUTDR = 0x00;
 		GPIOD->OUTDR = 0b0000;
