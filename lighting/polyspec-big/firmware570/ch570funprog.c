@@ -534,10 +534,27 @@ void SysTick_Handler(void)
 	millis_cnt++;
 }
 
+struct usb_string_descriptor_struct string3 = {
+	SERIAL_LEN,
+	3,
+	{ 'b', 'i', 'g', 'l', 'i', 't', '_' }
+};
+
 int main()
 {
 	SystemInit();
 	systick_init();
+
+	uint16_t * sn = &string3.wString[7];
+	for( int i = 0; i < 6; i++ )
+	{
+		uint32_t macv = ((const uint8_t*)ROM_CFG_MAC_ADDR)[i];
+		uint32_t v = macv>>4;
+		sn[0] = (v < 10) ? (v+'0') : (v+'W'); // to hex
+		v = macv & 0xf;
+		sn[1] = (v < 10) ? (v+'0') : (v+'W'); // to hex
+		sn+=2;
+	}
 
 	Delay_Ms(10);
 
